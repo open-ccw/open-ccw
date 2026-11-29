@@ -13,6 +13,7 @@ node_modules
 tsconfig.docs.json
 server
 .deno-deploy
+bin
 
 # OS
 .DS_Store
