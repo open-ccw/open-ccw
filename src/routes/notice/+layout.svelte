@@ -75,7 +75,7 @@
   <h1 class="text-text-primary text-center text-lg font-bold">Open CCW 消息中心</h1>
   <button
     type="button"
-    class="bg-bg-secondary text-text-secondary border-border hover:bg-bg-tertiary inline-flex items-center justify-self-end gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50"
+    class="bg-bg-secondary text-text-secondary border-border hover:bg-bg-tertiary inline-flex items-center gap-1.5 justify-self-end rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50"
     disabled={markingAll ||
       !$notificationSummary?.markAll ||
       ($notificationSummary?.totalUnread ?? 0) <= 0}
