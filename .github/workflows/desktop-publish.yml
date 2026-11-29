@@ -1,0 +1,82 @@
+name: Desktop Publish
+
+# 默认分支版本号变化后构建 Windows 桌面端，并把产物发布到 GitHub Releases。
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: write
+  packages: read
+
+concurrency:
+  group: desktop-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: 检测版本变化
+        id: version
+        shell: pwsh
+        run: |
+          $before = '${{ github.event.before }}'
+          $after = node -p "require('./package.json').version"
+          if ($before -match '^0+$') {
+            Add-Content -Path $env:GITHUB_OUTPUT -Value 'changed=false' -Encoding utf8
+            exit 0
+          }
+          $beforeVersion = git show "${before}:package.json" | node -p "JSON.parse(require('fs').readFileSync(0,'utf8').replace(/^\uFEFF/, '')).version"
+          if ($beforeVersion -eq $after) {
+            Add-Content -Path $env:GITHUB_OUTPUT -Value 'changed=false' -Encoding utf8
+          } else {
+            Add-Content -Path $env:GITHUB_OUTPUT -Value 'changed=true' -Encoding utf8
+            Add-Content -Path $env:GITHUB_OUTPUT -Value "value=$after" -Encoding utf8
+          }
+
+      - name: 配置 npmrc
+        if: steps.version.outputs.changed == 'true'
+        shell: pwsh
+        run: Copy-Item cf.npmrc .npmrc
+
+      - uses: actions/setup-node@v7
+        if: steps.version.outputs.changed == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: oven-sh/setup-bun@v2
+        if: steps.version.outputs.changed == 'true'
+        with:
+          bun-version: latest
+
+      - name: 安装依赖
+        if: steps.version.outputs.changed == 'true'
+        run: npm ci
+
+      - name: 构建桌面端
+        if: steps.version.outputs.changed == 'true'
+        run: npm run desktop
+
+      - name: 发布 Release
+        if: steps.version.outputs.changed == 'true'
+        shell: pwsh
+        run: |
+          $tag = 'v${{ steps.version.outputs.value }}'
+          $asset = 'static/open-ccw.exe'
+          if (-not (Test-Path $asset)) {
+            throw "未找到桌面端产物：$asset"
+          }
+          gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag $asset --clobber
+          } else {
+            gh release create $tag $asset --title "Open CCW Desktop $tag" --generate-notes
+          }
