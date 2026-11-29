@@ -2,13 +2,17 @@ node_modules
 
 # Output
 .output
+.output.old-*
 .vercel
 .netlify
 .wrangler
 /.svelte-kit
 /build
+/dist
 /docs
 tsconfig.docs.json
+server
+.deno-deploy
 
 # OS
 .DS_Store
