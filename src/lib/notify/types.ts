@@ -21,6 +21,16 @@ export type NotificationV3MarkResult = Awaited<
   ReturnType<typeof communityWeb.markNotificationV3Read>
 >;
 
+/** v3 标记已读的组内筛选类型 */
+export type NotificationV3MarkFilter = NonNullable<
+  Parameters<typeof communityWeb.markNotificationV3Read>[3]
+>;
+
+/** v3 标记已读指定的消息 id 类型 */
+export type NotificationV3MarkIds = NonNullable<
+  Parameters<typeof communityWeb.markNotificationV3Read>[2]
+>;
+
 /** 归一化后的通知内容字段 */
 export type NotificationContentView = Partial<NonNullable<NotificationV3Item['content']>> & {
   comments: string;

@@ -70,7 +70,31 @@
 </svelte:head>
 
 <PageHeader></PageHeader>
-<h1 class="text-text-primary py-3 text-center text-lg font-bold">Open CCW 消息中心</h1>
+<div class="flex h-12 w-full flex-col items-center overflow-hidden py-3">
+  <h1 class="text-text-primary h-12 w-fit text-lg font-bold">Open CCW 消息中心</h1>
+  <button
+    type="button"
+    class="bg-bg-secondary text-text-secondary border-border hover:bg-bg-tertiary relative -top-8 left-42 mx-auto inline-flex w-fit items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50"
+    disabled={markingAll ||
+      !$notificationSummary?.markAll ||
+      ($notificationSummary?.totalUnread ?? 0) <= 0}
+    onclick={handleMarkAllRead}
+  >
+    <svg
+      class="size-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m5 12 4 4L19 6"></path>
+    </svg>
+    {markingAll ? '标记中...' : '全标已读'}
+  </button>
+</div>
 <div class="flex w-full justify-center gap-8 border-b md:gap-24">
   {#if selectedId >= 0}
     {#each noticeTypes as { type, name, icon }, id}
@@ -102,31 +126,6 @@
       </button>
     {/each}
   {/if}
-</div>
-
-<div class="mx-auto mt-3 flex w-full max-w-3xl justify-end px-4">
-  <button
-    type="button"
-    class="bg-bg-secondary text-text-secondary border-border hover:bg-bg-tertiary inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50"
-    disabled={markingAll ||
-      !$notificationSummary?.markAll ||
-      ($notificationSummary?.totalUnread ?? 0) <= 0}
-    onclick={handleMarkAllRead}
-  >
-    <svg
-      class="size-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-    >
-      <path d="m5 12 4 4L19 6"></path>
-    </svg>
-    {markingAll ? '标记中...' : '全标已读'}
-  </button>
 </div>
 
 {#if $authStatus === 'unknown'}

@@ -51,10 +51,13 @@
       pages = pages.concat(items);
       hasMore = more;
       cursor = nextCursor;
-      if (readToken && items.some((item) => item.readState === 'UNREAD')) {
+      const unreadIds = items
+        .filter((item) => item.readState === 'UNREAD')
+        .map((item) => item.id);
+      if (readToken && unreadIds.length > 0) {
         try {
-          await markNotificationRead(group, readToken);
-          const loadedIds = new Set(items.map((item) => item.id));
+          await markNotificationRead(group, readToken, unreadIds, 'ALL');
+          const loadedIds = new Set(unreadIds);
           pages = pages.map((item) =>
             loadedIds.has(item.id) ? { ...item, readState: 'READ' } : item,
           );

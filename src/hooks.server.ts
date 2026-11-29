@@ -38,6 +38,9 @@ const INDEXABLE_HOSTS: ReadonlySet<string> = new Set([
   'openccw.lvh.me',
 ]);
 
+/** 本地环回主机，开发与桌面端直连时不做域名归一 */
+const LOCAL_HOSTS: ReadonlySet<string> = new Set(['127.0.0.1', '[::1]', '::1']);
+
 /** 开发站域名后缀，整段通配放行 */
 const DEV_HOST_SUFFIXES: readonly string[] = ['.oc.schale.qzz.io', '.dev.openccw.dpdns.org'];
 
@@ -59,14 +62,15 @@ const SECURITY_HEADERS: Readonly<Record<string, string>> = {
 };
 
 /**
- * 判断请求域名是否允许对外服务。
+ * 判断请求域名是否允许提供服务。
  * 非白名单域名会产生与主站重复的 canonical 内容，导致 Bing 等搜索引擎
- * 报「URL 无法索引」，必须 301 归一到主站。
+ * 报「URL 无法索引」，必须 301 归一到主站；本地环回地址供开发与桌面端直连。
  */
 function isIndexableHost(host: string): boolean {
   const hostname = host.split(':')[0];
   return (
     INDEXABLE_HOSTS.has(hostname) ||
+    LOCAL_HOSTS.has(hostname) ||
     DEV_HOST_SUFFIXES.some((suffix) => hostname.endsWith(suffix) && hostname.length > suffix.length)
   );
 }

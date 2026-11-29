@@ -5,6 +5,8 @@ import { user } from '#lib/user/userStore.ts';
 import { toast } from '#lib';
 import type {
   NotificationV3Group,
+  NotificationV3MarkFilter,
+  NotificationV3MarkIds,
   NotificationV3MarkResult,
   NotificationV3Summary,
 } from './types.ts';
@@ -46,10 +48,17 @@ export function getGroupUnread(
 
 /**
  * 用 v3 readToken 标记已读，按服务端 retryAfterMs 重试至完成
- * @param group 分组，"ALL" 表示全部分组
+ * @param group 分组，"ALL" 表示全标
  * @param readToken 服务端下发的已读令牌
+ * @param ids 仅标记指定消息时传入
+ * @param filter 指定标记时的组内筛选，全标时省略
  */
-export async function markNotificationRead(group: NotificationV3Group | 'ALL', readToken: string) {
+export async function markNotificationRead(
+  group: NotificationV3Group | 'ALL',
+  readToken: string,
+  ids?: NotificationV3MarkIds,
+  filter?: NotificationV3MarkFilter,
+) {
   if (!readToken) {
     return;
   }
@@ -57,7 +66,7 @@ export async function markNotificationRead(group: NotificationV3Group | 'ALL', r
   for (;;) {
     let result: NotificationV3MarkResult;
     try {
-      result = await communityWeb.markNotificationV3Read(group, token);
+      result = await communityWeb.markNotificationV3Read(group, token, ids, filter);
     } catch (e) {
       throw new Error(`标记 ${group} 已读失败：${String(e)}`);
     }

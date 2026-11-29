@@ -20,22 +20,24 @@
     onlogout: () => void;
     notifyCount: number;
   } = $props();
+
+  const currentUser = $derived($user.loggedIn ? $user : null);
 </script>
 
-{#if $authStatus === 'authenticated'}
+{#if $authStatus === 'authenticated' && currentUser}
   <!-- 用户信息 -->
   <div class="border-border border-b px-4 py-3">
     <div class="flex items-center gap-3">
       <div class="size-8 shrink-0 md:size-10">
-        <AvatarToProfile url={$user.avatar} oid={$user.oid} card={false} />
+        <AvatarToProfile url={currentUser.avatar} oid={currentUser.oid} card={false} />
       </div>
       <div class="min-w-0">
         <a
           class="text-text-primary hover:text-text-secondary block truncate text-sm font-medium md:text-base"
-          href="/user/{$user.oid}"
+          href="/user/{currentUser.oid}"
           onclick={onclose}
         >
-          {$user.name || '未命名'}
+          {currentUser.name || '未命名'}
         </a>
       </div>
     </div>

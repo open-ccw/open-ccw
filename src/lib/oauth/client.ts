@@ -67,11 +67,11 @@ async function postForm(
   const response = await fetch(proxyUrl, {
     method: 'POST',
     headers: {
-      'Content-Type': 'application/x-www-form-urlencoded',
+      'Content-Type': 'application/json',
       'X-Upstream-Url': upstreamUrl,
       DPoP: await createDpopProof('POST', upstreamUrl, boundToken),
     },
-    body: new URLSearchParams(params),
+    body: JSON.stringify(params),
   });
   const text = await response.text();
   let payload: Record<string, unknown> | null = null;

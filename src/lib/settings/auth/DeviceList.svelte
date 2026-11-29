@@ -54,7 +54,9 @@
     row.animate(
       [
         { background: 'transparent' },
-        { background: 'color-mix(in srgb, var(--color-success) 20%, transparent)' },
+        {
+          background: 'lightgreen',
+        },
         { background: 'transparent' },
       ],
       { duration: 300 },

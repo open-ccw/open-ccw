@@ -13,13 +13,32 @@
   import ToastHost from '#lib/toast/ToastHost.svelte';
   import SiteFooter from '#lib/SiteFooter.svelte';
 
-  if (browser && origin !== 'null' && 'serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/service-worker.js', {
+  async function setupServiceWorker(): Promise<void> {
+    if (!browser || !('serviceWorker' in navigator)) {
+      return;
+    }
+    const hostname = location.hostname;
+    const localRuntime =
+      hostname === 'localhost' || hostname.startsWith('127.') || hostname.endsWith('.lvh.me');
+    if (localRuntime) {
+      for (const registration of await navigator.serviceWorker.getRegistrations()) {
+        await registration.unregister();
+      }
+      for (const key of await caches.keys()) {
+        await caches.delete(key);
+      }
+      return;
+    }
+    if (origin === 'null') {
+      return;
+    }
+    await navigator.serviceWorker.register('/service-worker.js', {
       type: dev ? 'module' : 'classic',
     });
   }
 
   onMount(async () => {
+    setupServiceWorker().catch(() => {});
     // 开发/preview 的临时 token 只用于调试，不参与 refresh 续期
     if (await applyDevTokenFromUrl().catch(() => false)) {
       resolveAuthStatus();
