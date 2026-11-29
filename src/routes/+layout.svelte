@@ -2,6 +2,12 @@
   import './layout.css';
   import favicon from '#lib/assets/favicon.svg';
   import '#lib/api.ts';
+  import '@material/web/all.js';
+  import { styles as typescaleStyles } from '@material/web/typography/md-typescale-styles.js';
+  onMount(() => {
+    document.adoptedStyleSheets.push(typescaleStyles.styleSheet!);
+  });
+
   let { children } = $props();
 
   import { onMount } from 'svelte';

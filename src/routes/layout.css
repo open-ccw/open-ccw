@@ -96,6 +96,60 @@
 
 body {
   background-color: var(--color-bg);
+  --md-sys-color-primary: var(--color-primary);
+  --md-sys-color-on-primary: var(--color-bg);
+  --md-sys-color-secondary-container: var(--color-bg-tertiary);
+  --md-sys-color-on-secondary-container: var(--color-text-primary);
+  --md-sys-color-surface: var(--color-bg);
+  --md-sys-color-on-surface: var(--color-text-primary);
+  gap: 16px;
+}
+
+/*
+ * Tailwind Preflight 在 light DOM 中的 `*` padding 重置会覆盖 Material Web
+ * 组件 shadow DOM 内 `:host` 的内边距，导致 M3 按钮被压扁。
+ * 这里在 base 层用组件自身的 token 重新声明，且保持 utilities 层仍可覆盖。
+ */
+@layer base {
+  md-filled-button,
+  md-filled-tonal-button,
+  md-outlined-button,
+  md-elevated-button,
+  md-text-button {
+    padding-block: calc(
+      (var(--_container-height, 40px) - max(var(--_label-text-line-height, 1.25rem), var(--_icon-size, 18px))) / 2
+    );
+    padding-inline-start: var(--_leading-space, 24px);
+    padding-inline-end: var(--_trailing-space, 24px);
+  }
+
+  md-filled-button[has-icon]:not([trailing-icon]),
+  md-filled-tonal-button[has-icon]:not([trailing-icon]),
+  md-outlined-button[has-icon]:not([trailing-icon]),
+  md-elevated-button[has-icon]:not([trailing-icon]),
+  md-text-button[has-icon]:not([trailing-icon]) {
+    padding-inline-start: var(--_with-leading-icon-leading-space, 16px);
+    padding-inline-end: var(--_with-leading-icon-trailing-space, 24px);
+  }
+
+  md-filled-button[has-icon][trailing-icon],
+  md-filled-tonal-button[has-icon][trailing-icon],
+  md-outlined-button[has-icon][trailing-icon],
+  md-elevated-button[has-icon][trailing-icon],
+  md-text-button[has-icon][trailing-icon] {
+    padding-inline-start: var(--_with-trailing-icon-leading-space, 24px);
+    padding-inline-end: var(--_with-trailing-icon-trailing-space, 16px);
+  }
+
+  md-divider[inset],
+  md-divider[inset-start] {
+    padding-inline-start: 16px;
+  }
+
+  md-divider[inset],
+  md-divider[inset-end] {
+    padding-inline-end: 16px;
+  }
 }
 
 input:-webkit-autofill,
