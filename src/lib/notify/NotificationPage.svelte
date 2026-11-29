@@ -51,9 +51,7 @@
       pages = pages.concat(items);
       hasMore = more;
       cursor = nextCursor;
-      const unreadIds = items
-        .filter((item) => item.readState === 'UNREAD')
-        .map((item) => item.id);
+      const unreadIds = items.filter((item) => item.readState === 'UNREAD').map((item) => item.id);
       if (readToken && unreadIds.length > 0) {
         try {
           await markNotificationRead(group, readToken, unreadIds, 'ALL');
