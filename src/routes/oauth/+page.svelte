@@ -56,7 +56,6 @@
       await prepareAuthorization(OAUTH_REDIRECT_URI, state, pkce);
     } catch (e) {
       error = String(e);
-      console.error(e);
     } finally {
       preparing = false;
     }

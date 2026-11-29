@@ -54,7 +54,7 @@ export async function createPkcePair(): Promise<PkcePair> {
 
 /**
  * POST 表单请求到 CCW SSO（经本站代理转发）。
- * DPoP proof 使用真实上游 URL 签名，代理原样转发头与请求体。
+ * DPoP proof 使用真实上游 URL 签名，代理将 JSON 转为表单后转发。
  * @param proxyUrl 本站代理端点
  * @param upstreamUrl 真实上游端点（用于 DPoP htu）
  */

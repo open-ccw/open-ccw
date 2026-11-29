@@ -14,6 +14,7 @@ tsconfig.docs.json
 server
 .deno-deploy
 bin
+static/open-ccw.exe
 
 # OS
 .DS_Store
