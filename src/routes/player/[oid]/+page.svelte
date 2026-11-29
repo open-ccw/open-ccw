@@ -1,4 +1,4 @@
-<script lang="ts">
+<!-- <script lang="ts">
   import { onMount } from 'svelte';
   import type { PageProps } from './$types';
   import { page } from '$app/state';
@@ -89,4 +89,5 @@
 
 <div class="h-screen w-screen">
   <canvas bind:this={canvas} class="h-full w-full object-contain"></canvas>
-</div>
+</div> -->
+<h1>未实现</h1>
