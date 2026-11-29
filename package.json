@@ -5,9 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "node ./node_modules/vite/bin/vite.js build --mode=cf",
-    "predesktop": "node -e \"const fs=require('node:fs'); const t=Date.now(); if (fs.existsSync('.output')) fs.renameSync('.output', '.output.old-' + t); if (fs.existsSync('dist/desktop/windows')) fs.renameSync('dist/desktop/windows', 'dist/desktop/windows.old-' + t);\"",
-    "desktop": "node ./node_modules/vite/bin/vite.js build --mode=desktop && deno desktop --allow-all --include .output desktop.ts",
+    "build": "vite build --mode=cf",
+    "build:desktop": "bunx --bun vite build --mode=desktop",
+    "desktop": "npm run build:desktop && bunx --bun bun build ./cli/main.ts --asset ./.output/client --compile --target=bun-windows-x64 --outfile=bin/open-ccw --minify && bun run ./cli/completeHook.ts",
     "preview": "wrangler dev",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-check --tsconfig ./tsconfig.json",
@@ -22,12 +22,13 @@
   },
   "devDependencies": {
     "@open-ccw/scratch-vm": "^9.9.18",
+    "@sveltejs/adapter-bun": "^1.0.3",
     "@sveltejs/adapter-cloudflare": "^9.0.0",
-    "@sveltejs/adapter-node": "^6.0.6",
     "@sveltejs/kit": "^3.4.0",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
+    "bun": "^1.4.5",
     "prettier": "^3.10.1",
     "prettier-plugin-svelte": "^4.2.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
@@ -39,12 +40,13 @@
     "wrangler": "^4.168.0"
   },
   "dependencies": {
-    "@ccw-api/api": "^2.1.17",
+    "@ccw-api/api": "^2.1.18",
     "@ccw-api/request": "^1.2.3",
     "@mixer/postmessage-rpc": "^1.1.4",
     "dompurify": "^3.5.0",
     "js-md5": "^0.11.0",
     "marked": "^18.3.0",
+    "open": "^11.0.4",
     "svelte-portal": "^2.2.1"
   },
   "imports": {
@@ -53,6 +55,8 @@
   },
   "allowScripts": {
     "esbuild@0.28.2": true,
-    "workerd@1.20261103.1": true
+    "bun@1.4.5": true,
+    "workerd@1.20261123.1": true,
+    "workerd@1.20261127.1": true
   }
 }

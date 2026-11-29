@@ -1,6 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import adapterCF from '@sveltejs/adapter-cloudflare';
-import adapterNode from '@sveltejs/adapter-node';
+import adapterBin from '@sveltejs/adapter-bun';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
@@ -20,7 +20,12 @@ export default defineConfig(({ mode }) => {
                 config: './wrangler.jsonc',
                 platformProxy: {},
               })
-            : adapterNode({ out: '.output/server' }),
+            : adapterBin({
+                out: '.output',
+                serverOptions: {
+                  port: 3000,
+                },
+              }),
         serviceWorker: {
           register: false,
         },
@@ -30,6 +35,9 @@ export default defineConfig(({ mode }) => {
       minify: true,
       sourcemap: true,
     },
-    host: 'openccw.lvh.me',
+    server: {
+      host: 'localhost',
+      allowedHosts: ['localhost', '127.0.0.1', 'openccw.lvh.me', '.lvh.me'],
+    },
   };
 });

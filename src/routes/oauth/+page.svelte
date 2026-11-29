@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { dev } from '$app/env';
   import bg from '#lib/assets/registerBG.webp';
   import {
     buildAuthorizeUrl,
@@ -12,6 +13,7 @@
   let error = $state('');
   let preparing = $state(true);
   let authorizeUrl = $state('');
+  let directCallback = $state(false);
   let pasted = $state('');
   let pastedError = $state('');
   let exchanging = $state(false);
@@ -23,21 +25,48 @@
     return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
   }
 
+  function isLoopbackHost(hostname: string): boolean {
+    return hostname === 'localhost' || hostname.startsWith('127.') || hostname === '[::1]';
+  }
+
+  async function prepareAuthorization(
+    redirectUri: string,
+    state: string,
+    pkce: Awaited<ReturnType<typeof createPkcePair>>,
+  ) {
+    const requestUri = await pushAuthorizationRequest(redirectUri, state, pkce);
+    authorizeUrl = buildAuthorizeUrl(requestUri);
+    setOauthPendingAuth(state, pkce.codeVerifier, redirectUri);
+  }
+
   onMount(async () => {
     try {
       const state = randomState();
       const pkce = await createPkcePair();
-      setOauthPendingAuth(state, pkce.codeVerifier);
-      const requestUri = await pushAuthorizationRequest(OAUTH_REDIRECT_URI, state, pkce);
-      authorizeUrl = buildAuthorizeUrl(requestUri);
+      if (dev || isLoopbackHost(location.hostname)) {
+        const localCallback = new URL('/oauth/callback', location.origin).toString();
+        try {
+          await prepareAuthorization(localCallback, state, pkce);
+          directCallback = true;
+          return;
+        } catch {
+          // SSO 未放行当前环回地址时回退到固定回调，保持手动粘贴流程可用
+        }
+      }
+      await prepareAuthorization(OAUTH_REDIRECT_URI, state, pkce);
     } catch (e) {
       error = String(e);
+      console.error(e);
     } finally {
       preparing = false;
     }
   });
 
   function openAuthorize(): void {
+    if (directCallback) {
+      window.location.href = authorizeUrl;
+      return;
+    }
     window.open(authorizeUrl, '_blank', 'noopener');
   }
 
@@ -116,13 +145,18 @@
       <ol
         class="text-text-secondary mb-6 list-inside list-decimal space-y-1 text-left text-sm leading-relaxed"
       >
-        <li>点击下方按钮，在新标签页完成 CCW 授权登录</li>
-        <li>
-          授权后浏览器会跳转到一个
-          <code class="bg-bg-tertiary rounded px-1 text-xs">127.0.0.1</code>
-          开头、打不开的页面，这是正常现象
-        </li>
-        <li>复制该页面地址栏的完整网址，粘贴到下方输入框</li>
+        {#if directCallback}
+          <li>点击下方按钮完成 CCW 授权，完成后会自动返回本应用</li>
+          <li>若浏览器未自动返回，仍可复制回调地址粘贴到下方</li>
+        {:else}
+          <li>点击下方按钮，在新标签页完成 CCW 授权登录</li>
+          <li>
+            授权后浏览器会跳转到一个
+            <code class="bg-bg-tertiary rounded px-1 text-xs">127.0.0.1</code>
+            开头、打不开的页面，这是正常现象
+          </li>
+          <li>复制该页面地址栏的完整网址，粘贴到下方输入框</li>
+        {/if}
         <li>点击"完成登录"</li>
       </ol>
 

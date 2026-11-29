@@ -47,8 +47,11 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   if (event.request.url.startsWith('https://api.indexnow.org')) return;
 
+  const url = new URL(event.request.url);
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+  if (url.origin !== self.location.origin) return;
+
   async function respond() {
-    const url = new URL(event.request.url);
     const cache = await caches.open(CACHE);
 
     // `build`/`files` can always be served from the cache
@@ -71,7 +74,12 @@ self.addEventListener('fetch', (event) => {
         throw new Error('invalid response from fetch');
       }
 
-      if (response.status === 200 && !response.headers.get('cache-control')?.includes('no-store')) {
+      const contentType = response.headers.get('content-type');
+      if (
+        response.status === 200 &&
+        contentType &&
+        !response.headers.get('cache-control')?.includes('no-store')
+      ) {
         cache.put(event.request, response.clone());
       }
 

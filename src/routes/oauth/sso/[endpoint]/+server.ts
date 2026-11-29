@@ -22,14 +22,24 @@ export const POST: RequestHandler = async ({ request, params }) => {
   if (!dpop) {
     return error(400, 'missing DPoP proof');
   }
+  const payload = (await request.json().catch(() => null)) as Record<string, unknown> | null;
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
+    return error(400, 'invalid payload');
+  }
+  const form = new URLSearchParams();
+  for (const [key, value] of Object.entries(payload)) {
+    if (typeof value === 'string') {
+      form.set(key, value);
+    }
+  }
   const response = await fetch(upstream, {
     method: 'POST',
     headers: {
-      'Content-Type': request.headers.get('Content-Type') ?? 'application/x-www-form-urlencoded',
+      'Content-Type': 'application/x-www-form-urlencoded',
       Accept: 'application/json',
       DPoP: dpop,
     },
-    body: await request.text(),
+    body: form,
   });
   return new Response(response.body, {
     status: response.status,

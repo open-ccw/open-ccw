@@ -2,9 +2,11 @@
   import { authStatus, user } from '#lib/user/userStore.ts';
   import Error from '#lib/utils/Error.svelte';
   import ChangeAvatar from './ChangeAvatar.svelte';
+
+  const currentUser = $derived($user.loggedIn ? $user : null);
 </script>
 
-{#if $authStatus === 'authenticated'}
+{#if $authStatus === 'authenticated' && currentUser}
   <div class="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-6">
     <h1 class="text-text-primary text-center text-lg font-bold">个人设置</h1>
 
@@ -24,7 +26,7 @@
       <div class="flex items-center justify-between gap-4 p-4">
         <div class="flex min-w-0 flex-col gap-0.5">
           <span class="text-text-primary text-sm font-semibold">用户名</span>
-          <span class="text-text-placeholder truncate text-xs">{$user.name}</span>
+          <span class="text-text-placeholder truncate text-xs">{currentUser.name}</span>
         </div>
         <button
           class="text-primary border-primary hover:bg-primary hover:text-bg shrink-0 cursor-pointer rounded-lg border px-3 py-1 text-xs transition-colors duration-100"

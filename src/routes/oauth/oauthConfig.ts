@@ -38,17 +38,24 @@ export const OAUTH_DPOP_KEY = 'oc_oauth_dpop_key';
 
 const OAUTH_STATE_KEY = 'oc_oauth_state';
 const OAUTH_VERIFIER_KEY = 'oc_oauth_verifier';
+/** localStorage 键：本次授权实际使用的 redirect_uri */
+const OAUTH_REDIRECT_URI_KEY = 'oc_oauth_redirect_uri';
 
-/** 待完成授权的 state 与 PKCE code_verifier */
+/** 待完成授权的 state、PKCE code_verifier 与 redirect_uri */
 export interface OauthPendingAuth {
   state: string;
   verifier: string;
+  redirectUri: string;
 }
 
-/** 保存 state 与 code_verifier（localStorage，跨标签页可读，兼容新标签页授权） */
-export function setOauthPendingAuth(state: string, verifier: string): void {
+/**
+ * 保存授权上下文（localStorage，跨标签页可读，兼容新标签页授权）
+ * @param redirectUri 本次 PAR 使用的回调地址，换 token 时须保持一致
+ */
+export function setOauthPendingAuth(state: string, verifier: string, redirectUri: string): void {
   localStorage.setItem(OAUTH_STATE_KEY, state);
   localStorage.setItem(OAUTH_VERIFIER_KEY, verifier);
+  localStorage.setItem(OAUTH_REDIRECT_URI_KEY, redirectUri);
 }
 
 /** 读取已保存的 state 与 code_verifier */
@@ -58,11 +65,19 @@ export function getOauthPendingAuth(): OauthPendingAuth | null {
   }
   const state = localStorage.getItem(OAUTH_STATE_KEY);
   const verifier = localStorage.getItem(OAUTH_VERIFIER_KEY);
-  return state && verifier ? { state, verifier } : null;
+  if (!state || !verifier) {
+    return null;
+  }
+  return {
+    state,
+    verifier,
+    redirectUri: localStorage.getItem(OAUTH_REDIRECT_URI_KEY) ?? OAUTH_REDIRECT_URI,
+  };
 }
 
-/** 授权完成后清除 state 与 code_verifier */
+/** 授权完成后清除本次授权上下文 */
 export function clearOauthPendingAuth(): void {
   localStorage.removeItem(OAUTH_STATE_KEY);
   localStorage.removeItem(OAUTH_VERIFIER_KEY);
+  localStorage.removeItem(OAUTH_REDIRECT_URI_KEY);
 }
