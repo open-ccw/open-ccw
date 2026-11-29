@@ -7,7 +7,7 @@
     "dev": "vite dev",
     "build": "vite build --mode=cf",
     "build:desktop": "bunx --bun vite build --mode=desktop",
-    "desktop": "npm run build:desktop && bunx --bun bun build ./cli/main.ts --asset ./.output/client --compile --target=bun-windows-x64 --outfile=bin/open-ccw --minify && bun run ./cli/completeHook.ts",
+    "desktop": "npm run build:desktop && node ./scripts/compile-desktop.mjs && bun run ./cli/completeHook.ts",
     "preview": "wrangler dev",
     "prepare": "svelte-kit sync || echo ''",
     "check": "svelte-check --tsconfig ./tsconfig.json",
