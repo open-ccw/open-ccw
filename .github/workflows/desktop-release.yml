@@ -1,6 +1,6 @@
 name: Desktop Release
 
-# 手动发布：传入新版本号，构建 Windows 桌面端并上传到 GitHub Releases。
+# 手动创建版本 PR；合并到默认分支后由 desktop-publish 工作流构建并发布。
 on:
   workflow_dispatch:
     inputs:
@@ -11,70 +11,48 @@ on:
 
 permissions:
   contents: write
-  packages: read
+  pull-requests: write
 
 concurrency:
   group: desktop-release
   cancel-in-progress: false
 
 jobs:
-  release:
-    runs-on: windows-latest
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  pull-request:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-
-      - name: 解析版本号
-        id: version
-        shell: pwsh
-        run: |
-          $version = '${{ inputs.version }}'.TrimStart('v')
-          Add-Content -Path $env:GITHUB_OUTPUT -Value "value=$version" -Encoding utf8
-
-      - name: 配置 npmrc
-        shell: pwsh
-        run: Copy-Item cf.npmrc .npmrc
+        with:
+          ref: ${{ github.event.repository.default_branch }}
 
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
 
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - name: 安装依赖
-        run: npm ci
+      - name: 解析版本号
+        id: version
+        shell: bash
+        run: |
+          version="${{ inputs.version }}"
+          version="${version#v}"
+          echo "value=$version" >> "$GITHUB_OUTPUT"
 
       - name: 更新版本号
-        shell: pwsh
         run: npm version '${{ steps.version.outputs.value }}' --no-git-tag-version
 
-      - name: 构建桌面端
-        run: npm run desktop
+      - name: 创建版本 PR
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          add-paths: |
+            package.json
+            package-lock.json
+          commit-message: 'chore: 发布桌面端 v${{ steps.version.outputs.value }}'
+          title: 'chore: 发布桌面端 v${{ steps.version.outputs.value }}'
+          body: |
+            由 Desktop Release 手动触发创建。
 
-      - name: 提交版本号并推送
-        shell: pwsh
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add package.json package-lock.json
-          git commit -m 'chore: 发布桌面端 v${{ steps.version.outputs.value }}'
-          git push origin HEAD:${{ github.ref_name }}
-
-      - name: 发布 Release
-        shell: pwsh
-        run: |
-          $tag = 'v${{ steps.version.outputs.value }}'
-          $asset = 'static/open-ccw.exe'
-          if (-not (Test-Path $asset)) {
-            throw "未找到桌面端产物：$asset"
-          }
-          gh release view $tag 2>$null
-          if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag $asset --clobber
-          } else {
-            gh release create $tag $asset --title "Open CCW Desktop $tag" --generate-notes
-          }
+            合并后 `desktop-publish` 工作流会自动构建 Windows 桌面端并发布 GitHub Release。
+          branch: bot/desktop-release-v${{ steps.version.outputs.value }}
+          base: ${{ github.event.repository.default_branch }}
+          delete-branch: true
