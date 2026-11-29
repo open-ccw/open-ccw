@@ -67,7 +67,12 @@ const SECURITY_HEADERS: Readonly<Record<string, string>> = {
  * 报「URL 无法索引」，必须 301 归一到主站；本地环回地址供开发与桌面端直连。
  */
 function isIndexableHost(host: string): boolean {
-  const hostname = host.split(':')[0];
+  let hostname: string;
+  try {
+    hostname = new URL(`http://${host}`).hostname;
+  } catch {
+    hostname = host === '::1' ? '[::1]' : host.split(':')[0];
+  }
   return (
     INDEXABLE_HOSTS.has(hostname) ||
     LOCAL_HOSTS.has(hostname) ||

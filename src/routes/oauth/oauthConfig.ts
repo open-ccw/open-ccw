@@ -6,10 +6,9 @@ export const STEP_UP_URL = 'https://www.ccw.site/oauth/step-up';
 export const OAUTH_SCOPE = 'gandi.api profile offline_access';
 
 /**
- * PAR/换 token 使用的回调地址。
- * SSO 的 gandi-desktop-v2 客户端白名单仅允许 loopback（任意端口，字符串精确匹配），
- * 故固定使用此地址；浏览器最终会跳到该地址（无服务监听），
- * 由用户手动复制地址栏 URL 回本站粘贴完成登录。
+ * 手动粘贴流程使用的回调地址。
+ * SSO 的 gandi-desktop-v2 客户端白名单仅允许 loopback（任意端口，字符串精确匹配）。
+ * 本站直连环回地址时优先用当前 origin 自动回调；SSO 未放行时才回退到此地址。
  */
 export const OAUTH_REDIRECT_URI = 'http://127.0.0.1:7777/oauth/callback';
 

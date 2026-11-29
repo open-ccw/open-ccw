@@ -5,12 +5,10 @@
 
   let {
     session,
-    highlighted = false,
     onLogout,
     selected = $bindable(false),
   }: {
     session: Session;
-    highlighted?: boolean;
     onLogout: () => void;
     selected: boolean | undefined;
   } = $props();

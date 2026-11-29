@@ -30,7 +30,6 @@
   let hasOauthRefresh = $state(false);
   // URL ?session= 指定的会话 id，加载完成后滚动定位并高亮
   const targetSessionId = $derived(page.url.searchParams.get('session'));
-  let highlightedId = $state<string | null>(null);
 
   async function locateSession() {
     if (!targetSessionId) {
@@ -43,7 +42,6 @@
       selected[target.id] = true;
       selected = { ...selected };
     }
-    highlightedId = targetSessionId;
     // 等待列表渲染完成后再滚动定位
     await tick();
     const row = document.getElementById(`session-${targetSessionId}`);
@@ -54,9 +52,7 @@
     row.animate(
       [
         { background: 'transparent' },
-        {
-          background: 'lightgreen',
-        },
+        { background: 'color-mix(in srgb, var(--color-success) 20%, transparent)' },
         { background: 'transparent' },
       ],
       { duration: 300 },
@@ -259,7 +255,6 @@
             {#each sessions as session (session.id)}
               <DeviceTableRow
                 {session}
-                highlighted={highlightedId != null && String(highlightedId) === String(session.id)}
                 onLogout={refreshSessions}
                 bind:selected={selected[session.id]}
               />

@@ -5,11 +5,11 @@
   let { children } = $props();
 
   import { onMount } from 'svelte';
-  import { dev } from '$app/env';
-  import { browser } from '$app/env';
+  import { browser, dev } from '$app/env';
   import { refreshTokenIfExpired, startTokenRefreshTimer } from '#lib/oauth/refresh.ts';
   import { applyDevTokenFromUrl } from '#lib/oauth/devToken.ts';
   import { resolveAuthStatus } from '#lib/user/userStore.ts';
+  import { toast } from '#lib';
   import ToastHost from '#lib/toast/ToastHost.svelte';
   import SiteFooter from '#lib/SiteFooter.svelte';
 
@@ -17,28 +17,36 @@
     if (!browser || !('serviceWorker' in navigator)) {
       return;
     }
-    const hostname = location.hostname;
-    const localRuntime =
-      hostname === 'localhost' || hostname.startsWith('127.') || hostname.endsWith('.lvh.me');
-    if (localRuntime) {
-      for (const registration of await navigator.serviceWorker.getRegistrations()) {
-        await registration.unregister();
+    try {
+      const hostname = location.hostname;
+      const localRuntime =
+        hostname === 'localhost' ||
+        hostname === '[::1]' ||
+        hostname === '::1' ||
+        /^127(?:\.\d{1,3}){3}$/.test(hostname) ||
+        hostname.endsWith('.lvh.me');
+      if (localRuntime) {
+        for (const registration of await navigator.serviceWorker.getRegistrations()) {
+          await registration.unregister();
+        }
+        for (const key of await caches.keys()) {
+          await caches.delete(key);
+        }
+        return;
       }
-      for (const key of await caches.keys()) {
-        await caches.delete(key);
+      if (origin === 'null') {
+        return;
       }
-      return;
+      await navigator.serviceWorker.register('/service-worker.js', {
+        type: dev ? 'module' : 'classic',
+      });
+    } catch (e) {
+      toast.error(`离线缓存初始化失败：${String(e)}`);
     }
-    if (origin === 'null') {
-      return;
-    }
-    await navigator.serviceWorker.register('/service-worker.js', {
-      type: dev ? 'module' : 'classic',
-    });
   }
 
   onMount(async () => {
-    setupServiceWorker().catch(() => {});
+    void setupServiceWorker();
     // 开发/preview 的临时 token 只用于调试，不参与 refresh 续期
     if (await applyDevTokenFromUrl().catch(() => false)) {
       resolveAuthStatus();

@@ -70,11 +70,11 @@
 </svelte:head>
 
 <PageHeader></PageHeader>
-<div class="flex h-12 w-full flex-col items-center overflow-hidden py-3">
-  <h1 class="text-text-primary h-12 w-fit text-lg font-bold">Open CCW 消息中心</h1>
+<div class="mx-auto flex w-full max-w-3xl items-center justify-between gap-3 px-4 py-3">
+  <h1 class="text-text-primary text-lg font-bold">Open CCW 消息中心</h1>
   <button
     type="button"
-    class="bg-bg-secondary text-text-secondary border-border hover:bg-bg-tertiary relative -top-8 left-42 mx-auto inline-flex w-fit items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50"
+    class="bg-bg-secondary text-text-secondary border-border hover:bg-bg-tertiary inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50"
     disabled={markingAll ||
       !$notificationSummary?.markAll ||
       ($notificationSummary?.totalUnread ?? 0) <= 0}
