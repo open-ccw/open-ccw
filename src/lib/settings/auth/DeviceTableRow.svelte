@@ -112,7 +112,9 @@
   </Cell>
   <Cell>
     <div class="flex justify-center">
-      <span class="bg-bg-tertiary text-text-secondary rounded px-2 py-0.5 text-xs whitespace-nowrap">
+      <span
+        class="bg-bg-tertiary text-text-secondary rounded px-2 py-0.5 text-xs whitespace-nowrap"
+      >
         {loginType}
       </span>
     </div>
@@ -121,11 +123,11 @@
     <div class="relative">
       <Button
         variant="text"
-        class="mdc-button--dense text-info! text-xs! hover:bg-info/10!"
+        class="mdc-button--dense text-info! hover:bg-info/10! text-xs!"
         title="{locationLabel} · 点击复制 IP：{session.ip}"
         onclick={copyIP}
       >
-        <Label class="block normal-case whitespace-normal break-words text-left leading-tight">
+        <Label class="block text-left leading-tight break-words whitespace-normal normal-case">
           {locationLabel}
         </Label>
       </Button>
@@ -137,7 +139,9 @@
   <Cell style="min-width: 240px;">
     <div class="flex flex-nowrap items-center justify-center gap-2 whitespace-nowrap">
       {#if session.currentDevice}
-        <span class="bg-success/10 text-success rounded px-2 py-0.5 text-xs font-medium whitespace-nowrap">
+        <span
+          class="bg-success/10 text-success rounded px-2 py-0.5 text-xs font-medium whitespace-nowrap"
+        >
           当前设备
         </span>
       {/if}
@@ -148,7 +152,7 @@
         {:else}
           <Button
             variant="text"
-            class="mdc-button--dense text-info! text-xs! hover:bg-info/10!"
+            class="mdc-button--dense text-info! hover:bg-info/10! text-xs!"
             onclick={fetchDetailedLocation}
           >
             <Label>精确定位</Label>
@@ -165,7 +169,7 @@
       {:else if !session.currentDevice}
         <Button
           variant="text"
-          class="mdc-button--dense text-error! text-xs! hover:bg-error/10!"
+          class="mdc-button--dense text-error! hover:bg-error/10! text-xs!"
           onclick={handleLogout}
         >
           <Label>退出</Label>

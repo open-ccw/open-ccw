@@ -11,10 +11,7 @@
   import { checkedInToday, fetchTodayCheckIn } from '#lib/user/checkin/checkInStore';
   import DarkModeSwitch from './DarkModeSwitch.svelte';
 
-  let {
-    menuOpen = $bindable(false),
-    topAppBar = $bindable<TopAppBar | null>(null),
-  } = $props();
+  let { menuOpen = $bindable(false), topAppBar = $bindable<TopAppBar | null>(null) } = $props();
   // v3 summary 直接提供总未读数
   let notifyCount = $derived($notificationSummary?.totalUnread ?? 0);
 
