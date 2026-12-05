@@ -5,11 +5,13 @@
   const DIGITALPLAT_URL = 'https://dashboard.digitalplat.org/signup?ref=b7rmffqzpy';
   const CLOUDFLARE_URL = 'https://www.cloudflare.com/';
   const GITHUB_URL = 'https://github.com/open-ccw/open-ccw';
+  import BottomAppBar from '@smui-extra/bottom-app-bar';
+  import { Text } from '@smui/list';
 </script>
 
-<footer class="text-text-placeholder flex w-full flex-col items-center gap-1 py-6 text-xs">
-  <div class="flex items-center gap-1">
-    <span>域名由</span>
+<BottomAppBar variant="static">
+  <div class="text-text-placeholder m-auto w-fit">
+    <Text>域名由</Text>
     <a
       href={DIGITALPLAT_URL}
       target="_blank"
@@ -18,7 +20,7 @@
     >
       DigitalPlat FreeDomain
     </a>
-    <span>提供 · 部署于</span>
+    <Text>提供 · 部署于</Text>
     <a
       href={CLOUDFLARE_URL}
       target="_blank"
@@ -28,15 +30,4 @@
       Cloudflare Workers
     </a>
   </div>
-  <div class="flex items-center gap-1">
-    <a
-      href={GITHUB_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="text-text-secondary hover:text-text-primary underline transition-colors duration-100"
-    >
-      开源
-    </a>
-    <span>的第三方 CCW 启动器</span>
-  </div>
-</footer>
+</BottomAppBar>

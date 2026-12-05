@@ -33,7 +33,6 @@
   <link rel="canonical" href="https://{page.url.host}/search" />
 </svelte:head>
 
-<PageHeader />
 <SearchResultPages
   bind:keyword={search}
   bind:type

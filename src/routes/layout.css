@@ -11,10 +11,24 @@
 }
 
 @theme {
+  --color-primary-50: #f3fbf9;
+  --color-primary-100: #e6f9f3;
+  --color-primary-200: #c5f6e6;
+  --color-primary-300: #91f2d2;
+  --color-primary-400: #4defb9;
+  --color-primary-500: #14eba3;
+  --color-primary-600: #0cca8b;
+  --color-primary-700: #07a671;
+  --color-primary-800: #057f57;
+  --color-primary-900: #036343;
+  --color-primary-950: #003d29;
+}
+
+@theme {
   --font-family-inter: 'Inter', sans-serif;
 
-  --color-primary: var(--color-green-600);
-  --color-primary-hover: var(--color-green-700);
+  --color-primary: var(--color-primary-700);
+  --color-primary-hover: var(--color-primary-800);
   --color-primary-active: var(--color-green-400);
 
   --color-success: var(--color-green-500);
@@ -70,7 +84,6 @@
 }
 
 @layer theme {
-  /* 2. 当父元素有 .dark 类时，覆盖变量的值 */
   .dark {
     --color-text-primary: #cdd6f4;
     --color-text-secondary: #a6adc8;
@@ -88,14 +101,36 @@
     --color-border: #45475a;
     --color-border-strong: #585b70;
   }
+
   * {
     transition-property: background-color;
     transition-duration: var(--default-transition-duration);
   }
 }
 
+/* 避免外层容器限制 SMUI 粘滞表头的滚动上下文 */
+html,
+body {
+  height: auto;
+  width: auto;
+  position: static;
+}
+
+#smui-app {
+  display: block;
+  height: auto;
+  overflow: initial;
+}
+
+.mdc-data-table--sticky-header > .mdc-data-table__table-container {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
 body {
   background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  gap: 16px;
 }
 
 input:-webkit-autofill,

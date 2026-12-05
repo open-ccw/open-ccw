@@ -1,7 +1,10 @@
 <script lang="ts">
   import { sso } from '#lib/api.ts';
-  import type { LocateRes } from '../../../routes/settings/auth/locate/+server';
-  import type { Session } from './types';
+  import { toast } from '#lib';
+  import type { LocateRes, Session } from './types';
+  import Button, { Label } from '@smui/button';
+  import Checkbox from '@smui/checkbox';
+  import { Cell, Row } from '@smui/data-table';
 
   let {
     session,
@@ -10,7 +13,7 @@
   }: {
     session: Session;
     onLogout: () => void;
-    selected: boolean | undefined;
+    selected: boolean;
   } = $props();
 
   const loginTime = $derived(new Date(session.createdAt));
@@ -18,118 +21,126 @@
 
   let detailedLocation: LocateRes['data'] | null = $state(null);
   let loadingDetailedLocation = $state(false);
-  let copied = $state(false);
   let logoutProcessing = $state(false);
   let loadLocationError = $state('');
   let loggedOut = $state(false);
 
+  const locationLabel = $derived.by((): string => {
+    const detail = detailedLocation as LocateRes['data'] | null;
+    return detail
+      ? `${detail.isp} ${detail.country}-${detail.prov}-${detail.city}-${detail.area}`
+      : `${session.area.country}-${session.area.province}-${session.area.city}`;
+  });
+
   function parseLoginType(extra: string): string {
     try {
-      const { loginType } = JSON.parse(extra);
-      return String(loginType).substring(3);
+      const { loginType } = JSON.parse(extra) as { loginType?: string };
+      return String(loginType ?? '').substring(3) || '未知';
     } catch {
       return '未知';
     }
   }
 
   async function copyIP() {
-    await navigator.clipboard.writeText(session.ip);
-    copied = true;
-    setTimeout(() => (copied = false), 1500);
+    try {
+      await navigator.clipboard.writeText(session.ip);
+      toast.success('已复制 IP');
+    } catch (e) {
+      toast.error(`复制失败：${String(e)}`);
+    }
   }
 
   async function fetchDetailedLocation() {
     loadingDetailedLocation = true;
+    loadLocationError = '';
     try {
-      const res: LocateRes = await fetch('/settings/auth/locate', {
+      const response = await fetch('/settings/auth/locate', {
         method: 'POST',
         body: JSON.stringify({ ip: session.ip }),
-      }).then((res) => res.json());
-      detailedLocation = res.data;
+      });
+      const result = (await response.json()) as LocateRes;
+      detailedLocation = result.data;
       detailedLocation.area ||= '未知地区';
     } catch (e) {
       loadLocationError = String(e);
+      toast.error(`定位失败：${String(e)}`);
+    } finally {
+      loadingDetailedLocation = false;
     }
-    loadingDetailedLocation = false;
   }
 
   async function handleLogout() {
     logoutProcessing = true;
-    if (await sso.logoutBySession(session.id)) {
-      loggedOut = true;
-      onLogout();
+    try {
+      if (await sso.logoutBySession(session.id)) {
+        loggedOut = true;
+        onLogout();
+      }
+    } catch (e) {
+      toast.error(`退出失败：${String(e)}`);
+    } finally {
+      logoutProcessing = false;
     }
-    logoutProcessing = false;
   }
 </script>
 
-<tr
+<Row
   id="session-{session.id}"
-  class="hover:bg-bg-secondary group border-border-strong min-h-12 border-b transition-colors"
+  class="hover:bg-bg-secondary h-auto! min-h-12 py-2 transition-colors duration-100"
 >
-  <td
-    class="bg-bg group-hover:bg-bg-secondary border-border-strong sticky left-0 z-10 flex size-12 items-center justify-center border-r"
-  >
+  <Cell checkbox>
     {#if session.currentDevice}
-      <input type="checkbox" disabled checked={false} class="cursor-not-allowed opacity-70" />
+      <Checkbox disabled checked={false} aria-label="当前设备不可退出" />
     {:else}
-      <input type="checkbox" bind:checked={selected} />
+      <Checkbox bind:checked={selected} aria-label="选择会话 {session.id}" />
     {/if}
-  </td>
-  <td class="text-text-secondary z-0 px-4 py-3 text-center font-mono text-xs" title={session.ip}>
-    {session.id}
-  </td>
-  <td class="text-text-primary z-0 px-4 py-3 whitespace-nowrap" title={session.device}>
-    {#if session.currentDevice}
-      <span class="bg-success mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle"></span>
-    {/if}
-    {session.device || '未知设备'}
-  </td>
-  <td class="text-text-primary z-0 px-4 py-3 whitespace-nowrap" title={session.browser}>
-    {session.browser || '未知浏览器'}
-  </td>
-  <td class="text-text-secondary z-0 px-4 py-3 whitespace-nowrap">
-    {loginTime.toLocaleString()}
-  </td>
-  <td class="z-0 px-4 py-3 text-center">
-    <span
-      class="bg-bg-secondary text-text-secondary inline-block rounded-full px-2.5 py-0.5 text-xs"
-    >
-      {loginType}
-    </span>
-  </td>
-  <td class="relative z-0 w-44 px-4 py-3">
-    {#if detailedLocation}
-      <button
-        class="text-success hover:text-success cursor-pointer text-left text-xs whitespace-nowrap underline transition-colors"
-        title="点击复制 IP：{session.ip}"
-        onclick={copyIP}
-      >
-        {detailedLocation.isp}
-        {detailedLocation.country}-{detailedLocation.prov}-{detailedLocation.city}-{detailedLocation.area}
-      </button>
-    {:else}
-      <button
-        class="text-text-secondary hover:text-text-primary cursor-pointer text-left text-xs whitespace-nowrap underline transition-colors"
-        title="点击复制 IP：{session.ip}"
-        onclick={copyIP}
-      >
-        {session.area.country}-{session.area.province}-{session.area.city}
-      </button>
-    {/if}
-    {#if copied}
+  </Cell>
+  <Cell numeric title={session.ip}>{session.id}</Cell>
+  <Cell style="width: 100%;" title={session.device}>
+    <div class="flex items-center gap-2 whitespace-nowrap">
+      {#if session.currentDevice}
+        <span class="bg-success inline-block size-1.5 shrink-0 rounded-full"></span>
+      {/if}
+      {session.device || '未知设备'}
+    </div>
+  </Cell>
+  <Cell title={session.browser}>
+    <span class="whitespace-nowrap">{session.browser || '未知浏览器'}</span>
+  </Cell>
+  <Cell>
+    <span class="text-text-secondary whitespace-nowrap">{loginTime.toLocaleString()}</span>
+  </Cell>
+  <Cell>
+    <div class="flex justify-center">
       <span
-        class="bg-bg-tertiary text-text-primary absolute -top-4 left-8 z-10 rounded px-2 py-0.5 text-xs whitespace-nowrap shadow"
+        class="bg-bg-tertiary text-text-secondary rounded px-2 py-0.5 text-xs whitespace-nowrap"
       >
-        已复制
+        {loginType}
       </span>
-    {/if}
-  </td>
-  <td class="z-0 px-4 py-3">
-    <div class="flex w-44 items-center justify-center gap-2">
+    </div>
+  </Cell>
+  <Cell style="min-width: 220px;">
+    <div class="relative">
+      <Button
+        variant="text"
+        class="mdc-button--dense text-info! hover:bg-info/10! text-xs!"
+        title="{locationLabel} · 点击复制 IP：{session.ip}"
+        onclick={copyIP}
+      >
+        <Label class="block text-left leading-tight break-words whitespace-normal normal-case">
+          {locationLabel}
+        </Label>
+      </Button>
+      {#if loadLocationError}
+        <span class="text-error block text-xs">{loadLocationError}</span>
+      {/if}
+    </div>
+  </Cell>
+  <Cell style="min-width: 240px;">
+    <div class="flex flex-nowrap items-center justify-center gap-2 whitespace-nowrap">
       {#if session.currentDevice}
         <span
-          class="bg-success/10 text-success rounded-md px-2 py-1 text-xs font-medium whitespace-nowrap"
+          class="bg-success/10 text-success rounded px-2 py-0.5 text-xs font-medium whitespace-nowrap"
         >
           当前设备
         </span>
@@ -139,32 +150,31 @@
         {#if loadingDetailedLocation}
           <span class="text-text-placeholder text-xs whitespace-nowrap">查询中...</span>
         {:else}
-          {#if loadLocationError}
-            <span class="text-error text-xs whitespace-nowrap">{loadLocationError}</span>
-          {/if}
-          <button
+          <Button
+            variant="text"
+            class="mdc-button--dense text-info! hover:bg-info/10! text-xs!"
             onclick={fetchDetailedLocation}
-            class="bg-info/10 text-info hover:bg-info/20 cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors"
           >
-            精确定位
-          </button>
+            <Label>精确定位</Label>
+          </Button>
         {/if}
       {:else}
-        <span class="text-text-placeholder text-xs">已定位</span>
+        <span class="text-text-placeholder text-xs whitespace-nowrap">已定位</span>
       {/if}
 
       {#if loggedOut}
         <span class="text-text-placeholder text-xs whitespace-nowrap">已退出</span>
       {:else if logoutProcessing}
         <span class="text-text-placeholder text-xs whitespace-nowrap">正在退出...</span>
-      {:else}
-        <button
-          class="bg-error/10 text-error hover:bg-error/20 cursor-pointer rounded-md px-2.5 py-1 text-xs font-medium whitespace-nowrap transition-colors"
+      {:else if !session.currentDevice}
+        <Button
+          variant="text"
+          class="mdc-button--dense text-error! hover:bg-error/10! text-xs!"
           onclick={handleLogout}
         >
-          退出
-        </button>
+          <Label>退出</Label>
+        </Button>
       {/if}
     </div>
-  </td>
-</tr>
+  </Cell>
+</Row>

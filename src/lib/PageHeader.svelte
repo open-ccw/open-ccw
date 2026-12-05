@@ -1,19 +1,17 @@
 <script lang="ts">
   import Logo from './SiteLogo.svelte';
-  import CheckInDialog from '#lib/user/checkin/CheckInDialog.svelte';
   import HamburgerButton from './header/HamburgerButton.svelte';
-  import HeaderMenu from './header/HeaderMenu.svelte';
+  import AppHeader, { Row, Section } from '@smui/top-app-bar';
+  import type TopAppBar from '@smui/top-app-bar';
+  import IconButton, { Icon } from '@smui/icon-button';
   import { authStatus, user } from '#lib/user/userStore.ts';
   import { logout } from './auth/tokenStore';
   import { goto } from '$app/navigation';
-  import { communityWeb } from '#lib/api.ts';
-  import { fade, slide } from 'svelte/transition';
   import { notificationSummary } from './notify/notifyStatsStore';
+  import { checkedInToday, fetchTodayCheckIn } from '#lib/user/checkin/checkInStore';
   import DarkModeSwitch from './DarkModeSwitch.svelte';
 
-  let checkedIn = $state(true);
-  let showCheckIn = $state(false);
-  let menuOpen = $state(false);
+  let { menuOpen = $bindable(false), topAppBar = $bindable<TopAppBar | null>(null) } = $props();
   // v3 summary 直接提供总未读数
   let notifyCount = $derived($notificationSummary?.totalUnread ?? 0);
 
@@ -23,18 +21,11 @@
     await goto('/');
   }
 
-  function handleCheckIn() {
-    showCheckIn = true;
-    menuOpen = false;
-  }
-
   async function updateCheckIn() {
     try {
-      const { checkInRecordResps, todayIndex } = await communityWeb.getCheckInRecords();
-      const today = checkInRecordResps[todayIndex];
-      checkedIn = today.isCheckIn;
-    } catch (e) {
-      return;
+      await fetchTodayCheckIn();
+    } catch {
+      checkedInToday.set(true);
     }
   }
 
@@ -50,80 +41,42 @@
 </script>
 
 <!-- 导航栏 -->
-<header
-  class="bg-header/70 sticky top-0 z-50 flex h-12 w-full shrink-0 items-center justify-center backdrop-blur-[10px] [-webkit-backdrop-filter:blur(10px)] md:h-16 md:justify-start"
->
-  <a href="/" class="flex h-full items-center justify-center" title="homepage">
-    <div class="ml-2 size-8 shrink-0 md:ml-3 md:size-10"><Logo /></div>
-    <p
-      class="text-logo font-inter ml-2 flex h-full translate-y-[-3%] items-center overflow-hidden text-2xl font-bold whitespace-nowrap md:ml-3 md:text-3xl"
-    >
-      Open CCW
-    </p>
-  </a>
-  <!-- 移动端放在左侧，避免遮挡居中的 logo；桌面端并入右侧控制区 -->
-  {#snippet githubLink()}
-    <a
-      href="https://github.com/open-ccw/open-ccw"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="GitHub 仓库"
-      class="text-logo/80 hover:text-logo inline-block size-6 transition-colors duration-100"
-    >
-      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" class="size-full">
-        <path
-          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
-        />
-      </svg>
-    </a>
-  {/snippet}
-
-  <div class="absolute top-0 left-0 flex h-full items-center pl-3 md:hidden">
-    {@render githubLink()}
-  </div>
-  <div class="absolute right-0 mr-2 flex flex-row items-center gap-0 md:mr-4 md:gap-4">
-    <div class="mr-1 hidden md:mr-0 md:flex">{@render githubLink()}</div>
-    <DarkModeSwitch></DarkModeSwitch>
-    <HamburgerButton
-      open={menuOpen}
-      redDot={!checkedIn || notifyCount > 0 || $authStatus === 'guest'}
-      ontoggle={() => (menuOpen = !menuOpen)}
-    ></HamburgerButton>
-  </div>
-</header>
-
-<!-- 折叠菜单 -->
-{#if menuOpen}
-  <!-- svelte-ignore a11y_click_events_have_key_events -->
-  <!-- svelte-ignore a11y_no_static_element_interactions -->
-  <div
-    class="fixed inset-0 top-12 z-40 bg-black/20 md:top-16"
-    transition:fade={{ duration: 100 }}
-    onclick={() => (menuOpen = false)}
-  >
-    <div
-      class="bg-bg-secondary border-border absolute top-0 right-0 w-48 rounded-bl-2xl border py-2 shadow-xl md:w-56"
-      onclick={(e: MouseEvent) => e.stopPropagation()}
-      transition:slide={{ duration: 100 }}
-    >
-      <HeaderMenu
-        {checkedIn}
-        onclose={() => (menuOpen = false)}
-        onCheckIn={handleCheckIn}
-        onlogout={handleLogout}
-        {notifyCount}
-      ></HeaderMenu>
-    </div>
-  </div>
-{/if}
-
-{#if showCheckIn}
-  <CheckInDialog
-    onclose={() => {
-      showCheckIn = false;
-    }}
-    onChecked={() => {
-      checkedIn = true;
-    }}
-  />
-{/if}
+<AppHeader variant="fixed" bind:this={topAppBar}>
+  <Row>
+    <Section>
+      <IconButton size="mini">
+        <HamburgerButton
+          open={menuOpen}
+          redDot={!$checkedInToday || notifyCount > 0 || $authStatus === 'guest'}
+          ontoggle={() => (menuOpen = !menuOpen)}
+        ></HamburgerButton>
+      </IconButton>
+      <a href="/" class="flex h-12 shrink-0 items-center gap-2" title="homepage">
+        <div class="size-8 shrink-0"><Logo /></div>
+        <span
+          class="text-logo font-inter text-lg leading-none font-semibold whitespace-nowrap sm:text-xl"
+        >
+          Open CCW
+        </span>
+      </a>
+    </Section>
+    <Section align="end">
+      <IconButton
+        href="https://github.com/open-ccw/open-ccw"
+        target="_blank"
+        title="GitHub 仓库"
+        aria-label="GitHub 仓库"
+        size="mini"
+      >
+        <span class="block size-6 text-gray-800">
+          <svg viewBox="0 0 24 24" fill="currentColor" class="size-full">
+            <path
+              d="M12 .3a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.08-.73.08-.73 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.29-1.55 3.29-1.23 3.29-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.6-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.83.58A12 12 0 0 0 12 .3z"
+            />
+          </svg>
+        </span>
+      </IconButton>
+      <DarkModeSwitch></DarkModeSwitch>
+    </Section>
+  </Row>
+</AppHeader>

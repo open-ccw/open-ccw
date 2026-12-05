@@ -2,7 +2,6 @@
   import type { PageProps } from './$types';
   import { page } from '$app/state';
   import Profile from '#lib/user/Profile.svelte';
-  import PageHeader from '#lib/PageHeader.svelte';
   import { communityWeb } from '#lib/api.ts';
 
   let { params }: PageProps = $props();
@@ -100,5 +99,7 @@
   {/if}
   <link rel="canonical" href="https://{page.url.host}/user/{params.id}" />
 </svelte:head>
-<PageHeader></PageHeader>
-<Profile {profile} {stats} {error} {loading} {lockDetail} {anchorCommentId}></Profile>
+
+<main>
+  <Profile {profile} {stats} {error} {loading} {lockDetail} {anchorCommentId}></Profile>
+</main>

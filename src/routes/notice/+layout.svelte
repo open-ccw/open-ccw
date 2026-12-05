@@ -69,7 +69,6 @@
   <title>消息中心 - Open CCW | 查看互动、回复、分享与系统通知</title>
 </svelte:head>
 
-<PageHeader></PageHeader>
 <div class="mx-auto grid w-full max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3">
   <div></div>
   <h1 class="text-text-primary text-center text-lg font-bold">Open CCW 消息中心</h1>

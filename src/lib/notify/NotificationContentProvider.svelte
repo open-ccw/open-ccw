@@ -538,10 +538,13 @@
   {@const boardOid = page.subjectOid || page.content?.subject_oid}
   {@const comments = page.comment || page.content?.comments}
   {@const unavailable = page.title || !comments}
+  {@const unlocatable = page.target?.type === 'NONE'}
   <div class="flex w-full flex-col">
     <div class="*:inline">
       {@render senderLink(page)}
-      {#if page.message && $user.loggedIn}
+      {#if unlocatable && unavailable}
+        在 <span class="text-text-placeholder italic">留言板</span> 下留言
+      {:else if page.message && $user.loggedIn}
         回复了你在
         {#if boardOid}
           <NotificationSubjectLink
