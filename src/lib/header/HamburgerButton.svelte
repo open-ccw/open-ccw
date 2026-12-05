@@ -10,26 +10,34 @@
   } = $props();
 </script>
 
-<button
-  class="right-4 z-50 flex size-10 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg transition-colors hover:bg-white/10 md:size-12"
-  title="菜单"
-  onclick={ontoggle}
-  aria-label="菜单"
-  aria-expanded={open}
->
-  <span
-    class="bg-logo block h-0.5 w-5 rounded transition-transform md:w-6 {open
-      ? 'translate-y-2 rotate-45'
-      : ''}"
-  ></span>
-  <span class="transition-bg block h-0.5 w-5 rounded md:w-6 {open ? 'bg-transparent' : 'bg-logo'}"
-  ></span>
-  <span
-    class="bg-logo block h-0.5 w-5 rounded transition-transform md:w-6 {open
-      ? '-translate-y-2 -rotate-45'
-      : ''}"
-  ></span>
+<div class="relative flex shrink-0 items-center">
+  <md-icon-button
+    role="button"
+    tabindex="0"
+    title="菜单"
+    aria-label="菜单"
+    aria-expanded={open}
+    onclick={ontoggle}
+    onkeydown={(e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        ontoggle();
+      }
+    }}
+  >
+    <span class="block size-6">
+      {#if open}
+        <svg viewBox="0 0 24 24" fill="currentColor" class="size-full" aria-hidden="true">
+          <path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" />
+        </svg>
+      {:else}
+        <svg viewBox="0 0 24 24" fill="currentColor" class="size-full" aria-hidden="true">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+        </svg>
+      {/if}
+    </span>
+  </md-icon-button>
   {#if redDot}
-    <span class="bg-error absolute top-1 right-1 size-2 rounded-full md:size-3"></span>
+    <span class="bg-error pointer-events-none absolute top-0.5 right-0.5 size-2 rounded-full md:size-3"></span>
   {/if}
-</button>
+</div>

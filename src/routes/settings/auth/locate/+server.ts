@@ -1,28 +1,6 @@
 import { error, text } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
-export interface LocateRes {
-  ret: number;
-  data: {
-    ip: string;
-    country: string;
-    country_code: string;
-    prov: string;
-    city: string;
-    city_code: string;
-    city_short_code: string;
-    area: string;
-    post_code: string;
-    area_code: string;
-    isp: string;
-    lng: string;
-    lat: string;
-    long_ip: 0;
-    big_area: string;
-  };
-  qt: 0;
-}
-
 /** 仅允许 IPv4 / IPv6 字面量，避免任意字符串被拼进上游查询参数 */
 function isIpLiteral(value: string): boolean {
   if (/^(\d{1,3}\.){3}\d{1,3}$/.test(value)) {

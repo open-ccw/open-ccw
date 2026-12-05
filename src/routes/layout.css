@@ -11,10 +11,24 @@
 }
 
 @theme {
+  --color-primary-50: #f3fbf9;
+  --color-primary-100: #e6f9f3;
+  --color-primary-200: #c5f6e6;
+  --color-primary-300: #91f2d2;
+  --color-primary-400: #4defb9;
+  --color-primary-500: #14eba3;
+  --color-primary-600: #0cca8b;
+  --color-primary-700: #07a671;
+  --color-primary-800: #057f57;
+  --color-primary-900: #036343;
+  --color-primary-950: #003d29;
+}
+
+@theme {
   --font-family-inter: 'Inter', sans-serif;
 
-  --color-primary: var(--color-green-600);
-  --color-primary-hover: var(--color-green-700);
+  --color-primary: var(--color-primary-700);
+  --color-primary-hover: var(--color-primary-800);
   --color-primary-active: var(--color-green-400);
 
   --color-success: var(--color-green-500);
@@ -70,7 +84,6 @@
 }
 
 @layer theme {
-  /* 2. 当父元素有 .dark 类时，覆盖变量的值 */
   .dark {
     --color-text-primary: #cdd6f4;
     --color-text-secondary: #a6adc8;
@@ -88,68 +101,36 @@
     --color-border: #45475a;
     --color-border-strong: #585b70;
   }
+
   * {
     transition-property: background-color;
     transition-duration: var(--default-transition-duration);
   }
 }
 
+/* 避免外层容器限制 SMUI 粘滞表头的滚动上下文 */
+html,
 body {
-  background-color: var(--color-bg);
-  --md-sys-color-primary: var(--color-primary);
-  --md-sys-color-on-primary: var(--color-bg);
-  --md-sys-color-secondary-container: var(--color-bg-tertiary);
-  --md-sys-color-on-secondary-container: var(--color-text-primary);
-  --md-sys-color-surface: var(--color-bg);
-  --md-sys-color-on-surface: var(--color-text-primary);
-  gap: 16px;
+  height: auto;
+  width: auto;
+  position: static;
 }
 
-/*
- * Tailwind Preflight 在 light DOM 中的 `*` padding 重置会覆盖 Material Web
- * 组件 shadow DOM 内 `:host` 的内边距，导致 M3 按钮被压扁。
- * 这里在 base 层用组件自身的 token 重新声明，且保持 utilities 层仍可覆盖。
- */
-@layer base {
-  md-filled-button,
-  md-filled-tonal-button,
-  md-outlined-button,
-  md-elevated-button,
-  md-text-button {
-    padding-block: calc(
-      (var(--_container-height, 40px) - max(var(--_label-text-line-height, 1.25rem), var(--_icon-size, 18px))) / 2
-    );
-    padding-inline-start: var(--_leading-space, 24px);
-    padding-inline-end: var(--_trailing-space, 24px);
-  }
+#smui-app {
+  display: block;
+  height: auto;
+  overflow: initial;
+}
 
-  md-filled-button[has-icon]:not([trailing-icon]),
-  md-filled-tonal-button[has-icon]:not([trailing-icon]),
-  md-outlined-button[has-icon]:not([trailing-icon]),
-  md-elevated-button[has-icon]:not([trailing-icon]),
-  md-text-button[has-icon]:not([trailing-icon]) {
-    padding-inline-start: var(--_with-leading-icon-leading-space, 16px);
-    padding-inline-end: var(--_with-leading-icon-trailing-space, 24px);
-  }
+.mdc-data-table--sticky-header > .mdc-data-table__table-container {
+  overflow-x: auto;
+  overflow-y: auto;
+}
 
-  md-filled-button[has-icon][trailing-icon],
-  md-filled-tonal-button[has-icon][trailing-icon],
-  md-outlined-button[has-icon][trailing-icon],
-  md-elevated-button[has-icon][trailing-icon],
-  md-text-button[has-icon][trailing-icon] {
-    padding-inline-start: var(--_with-trailing-icon-leading-space, 24px);
-    padding-inline-end: var(--_with-trailing-icon-trailing-space, 16px);
-  }
-
-  md-divider[inset],
-  md-divider[inset-start] {
-    padding-inline-start: 16px;
-  }
-
-  md-divider[inset],
-  md-divider[inset-end] {
-    padding-inline-end: 16px;
-  }
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  gap: 16px;
 }
 
 input:-webkit-autofill,
