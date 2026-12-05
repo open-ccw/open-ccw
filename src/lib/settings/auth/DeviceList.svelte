@@ -222,7 +222,7 @@
         {#if hasOauthRefresh}
           <Button
             variant="outlined"
-            class="rounded-lg border-error! bg-error/10! text-error! hover:bg-error/20! disabled:border-border! disabled:bg-transparent! disabled:text-text-disabled!"
+            class="border-error! bg-error/10! text-error! hover:bg-error/20! disabled:border-border! disabled:text-text-disabled! rounded-lg disabled:bg-transparent!"
             disabled={loggingOutOauth}
             onclick={logoutOauth}
           >
@@ -232,7 +232,7 @@
 
         <Button
           variant="outlined"
-          class="rounded-lg border-warning! bg-warning/10! text-warning! hover:bg-warning/20! disabled:border-border! disabled:bg-transparent! disabled:text-text-disabled!"
+          class="border-warning! bg-warning/10! text-warning! hover:bg-warning/20! disabled:border-border! disabled:text-text-disabled! rounded-lg disabled:bg-transparent!"
           disabled={loggingOutAll || selectedCount === 0}
           onclick={logoutSelected}
         >
@@ -244,7 +244,7 @@
         {#if otherDeviceCount > 0}
           <Button
             variant="outlined"
-            class="rounded-lg border-error! bg-error/10! text-error! hover:bg-error/20! disabled:border-border! disabled:bg-transparent! disabled:text-text-disabled!"
+            class="border-error! bg-error/10! text-error! hover:bg-error/20! disabled:border-border! disabled:text-text-disabled! rounded-lg disabled:bg-transparent!"
             disabled={loggingOutAll}
             onclick={logoutAll}
           >
@@ -288,9 +288,7 @@
           </Row>
         {:else if sessions.length === 0}
           <Row>
-            <Cell colspan={8} class="text-text-placeholder py-12 text-center">
-              暂无设备记录
-            </Cell>
+            <Cell colspan={8} class="text-text-placeholder py-12 text-center">暂无设备记录</Cell>
           </Row>
         {:else}
           {#each pagedSessions as session (session.id)}
