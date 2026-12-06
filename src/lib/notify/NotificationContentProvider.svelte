@@ -169,7 +169,7 @@
   {#if html}
     <SystemNoticeHtml text={html} />
   {:else if page.title}
-    <span class="text-text-primary font-medium">{page.title}</span>
+    <span class="text-text-primary-on-bg font-medium">{page.title}</span>
   {:else}
     {@render ____TODO_RAW(page)}
   {/if}
@@ -538,10 +538,13 @@
   {@const boardOid = page.subjectOid || page.content?.subject_oid}
   {@const comments = page.comment || page.content?.comments}
   {@const unavailable = page.title || !comments}
+  {@const unlocatable = page.target?.type === 'NONE'}
   <div class="flex w-full flex-col">
     <div class="*:inline">
       {@render senderLink(page)}
-      {#if page.message && $user.loggedIn}
+      {#if unlocatable && unavailable}
+        在 <span class="text-text-placeholder italic">留言板</span> 下留言
+      {:else if page.message && $user.loggedIn}
         回复了你在
         {#if boardOid}
           <NotificationSubjectLink
@@ -599,7 +602,7 @@
 {/snippet}
 
 {#snippet sessionCreated(page: NotificationView)}
-  <span class="text-text-primary">{page.comment || page.title}</span>
+  <span class="text-text-primary-on-bg">{page.comment || page.title}</span>
 {/snippet}
 
 {#snippet communityActivity(page: NotificationView)}
@@ -639,11 +642,11 @@
   {@const detail = page.content?.comments || page.comment || ''}
   <div class="flex w-full flex-col gap-2">
     <div class="*:inline">
-      <span class="text-text-primary font-semibold">{title}</span>
+      <span class="text-text-primary-on-bg font-semibold">{title}</span>
       {#if subjectUrl}
         <NotificationSubjectLink href={subjectUrl}>{subject}</NotificationSubjectLink>
       {:else}
-        <span class="text-text-primary font-medium">{subject}</span>
+        <span class="text-text-primary-on-bg font-medium">{subject}</span>
       {/if}
     </div>
     {#if detail}
@@ -660,7 +663,7 @@
   {@const detail = page.content?.comments || page.comment || ''}
   <div class="flex w-full flex-col gap-2">
     <div class="*:inline">
-      <span class="text-text-primary font-semibold">{page.title || '作品审核通知'}</span>
+      <span class="text-text-primary-on-bg font-semibold">{page.title || '作品审核通知'}</span>
     </div>
     {#if detail}
       <div

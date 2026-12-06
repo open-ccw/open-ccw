@@ -16,7 +16,7 @@
       <img src={item.coverLink} alt={name} class="size-12 shrink-0 rounded-xl object-cover" />
     {/if}
     <div class="min-w-0 flex-1">
-      <div class="text-text-primary truncate font-medium">{name}</div>
+      <div class="text-text-primary-on-bg truncate font-medium">{name}</div>
       <div class="text-text-placeholder truncate text-sm">
         {item.description || '---'}
       </div>

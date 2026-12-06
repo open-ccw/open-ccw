@@ -69,10 +69,9 @@
   <title>消息中心 - Open CCW | 查看互动、回复、分享与系统通知</title>
 </svelte:head>
 
-<PageHeader></PageHeader>
 <div class="mx-auto grid w-full max-w-3xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-4 py-3">
   <div></div>
-  <h1 class="text-text-primary text-center text-lg font-bold">Open CCW 消息中心</h1>
+  <h1 class="text-text-primary-on-bg text-center text-lg font-bold">Open CCW 消息中心</h1>
   <button
     type="button"
     class="bg-bg-secondary text-text-secondary border-border hover:bg-bg-tertiary inline-flex items-center gap-1.5 justify-self-end rounded-lg border px-3 py-1.5 text-sm transition-colors duration-100 disabled:cursor-not-allowed disabled:opacity-50"
@@ -114,7 +113,7 @@
         }}
       >
         <img src={icon} alt="" aria-hidden="true" class="relative -top-2 size-8" />
-        <span class="text-text-primary absolute bottom-2 shrink-0 text-sm">{name}</span>
+        <span class="text-text-primary-on-bg absolute bottom-2 shrink-0 text-sm">{name}</span>
         {#if $notificationSummary && counts && counts[id] > 0}
           <div
             class="bg-error absolute top-2 right-2 size-4 rounded-full text-xs text-white"

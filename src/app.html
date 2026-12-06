@@ -4,11 +4,29 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="text-scale" content="scale" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <link rel="manifest" href="/app.webmanifest" />
+    <!-- SMUI Styles -->
+    <link
+      rel="stylesheet"
+      href="/smui.css"
+      media="(prefers-color-scheme: light)"
+      data-smui-theme="light"
+    />
+    <link
+      rel="stylesheet"
+      href="/smui-dark.css"
+      media="screen and (prefers-color-scheme: dark)"
+      data-smui-theme="dark"
+    />
     <script>
       try {
-        if (localStorage.getItem('theme') == 'light')
-          document.documentElement.classList.remove('dark');
+        const dark = localStorage.getItem('theme') !== 'light';
+        document.documentElement.classList.toggle('dark', dark);
+        document.querySelector('link[data-smui-theme="light"]').media = dark ? 'not all' : 'all';
+        document.querySelector('link[data-smui-theme="dark"]').media = dark ? 'all' : 'not all';
       } catch (E) {}
     </script>
     %sveltekit.head%

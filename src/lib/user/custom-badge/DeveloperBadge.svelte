@@ -6,8 +6,8 @@
   const files = $derived(getBadgeFiles(name));
   const info = $derived(badgeInfo[name] ?? []);
   const lineClassNames = [
-    'font-bold text-xs text-text-primary',
-    'text-xs text-text-primary',
+    'font-bold text-xs text-text-primary-on-bg',
+    'text-xs text-text-primary-on-bg',
     'text-xs text-text-secondary',
   ];
   function prevent(e: Event) {

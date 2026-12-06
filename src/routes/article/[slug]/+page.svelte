@@ -3,7 +3,6 @@
   import type { PageProps } from './$types';
   import ArticleView from '#lib/article/ArticleView.svelte';
   import ArticleComments from '#lib/article/ArticleComments.svelte';
-  import PageHeader from '#lib/PageHeader.svelte';
   import { onMount } from 'svelte';
   import { indexNow } from '#lib/utils/indexNow.ts';
 
@@ -80,6 +79,5 @@
   {@html `<script type="application/ld+json">${jsonLd}</script>`}
 </svelte:head>
 
-<PageHeader></PageHeader>
 <ArticleView {article} />
 <ArticleComments oid={article.oid} commentCount={article.commentCount} {anchorCommentId} />

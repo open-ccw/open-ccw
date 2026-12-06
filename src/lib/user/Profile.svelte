@@ -10,6 +10,9 @@
   import ProfileSkeleton from './ProfileSkeleton.svelte';
   import CommentTrigger from '#lib/comment/CommentTrigger.svelte';
   import { formatDate } from '#lib/search/format';
+  import Card, { Content as CardContent } from '@smui/card';
+  import Chip, { ChipSet, Text as ChipText } from '@smui/chips';
+  import { Separator } from '@smui/list';
 
   let {
     profile = $bindable(null),
@@ -39,6 +42,19 @@
     followerCount = $derived(stats?.followerCount ?? 0),
     followingCount = $derived(stats?.followingCount ?? 0);
 
+  let languages = $derived(
+    profile?.extraInfo?.learnedProgrammingLanguages
+      ?.split(/[,，]/)
+      .map((item) => item.trim())
+      .filter(Boolean) ?? [],
+  );
+  let hobbies = $derived(
+    profile?.extraInfo?.hobbies
+      ?.split(/[,，]/)
+      .map((item) => item.trim())
+      .filter(Boolean) ?? [],
+  );
+
   function formatBirthday(ts: number): string {
     if (!ts) return '-';
     const d = new Date(ts);
@@ -65,25 +81,21 @@
       sectionType="COMMENT"
       {anchorCommentId}
     ></CommentTrigger>
-    <div class="mx-auto -mt-12 max-w-full md:-mt-16">
-      <div class="relative flex h-84 w-full items-center overflow-hidden">
-        {#if profile.memberArchive?.homepageCover}
-          <ProfileBG url={profile.memberArchive.homepageCover}></ProfileBG>
-        {:else}
-          <ProfileBG
-            url={'https://static.xiguacity.cn/h1t86b7fg6c7k1qngo8i1hc1/static/media/mobile-bg.dc8c7967.png'}
-          ></ProfileBG>
-        {/if}
-      </div>
+    <div class="mx-auto w-full max-w-4xl px-4 pb-12">
+      <Card class="overflow-hidden">
+        <div class="relative h-84 w-full overflow-hidden">
+          {#if profile.memberArchive?.homepageCover}
+            <ProfileBG url={profile.memberArchive.homepageCover}></ProfileBG>
+          {:else}
+            <ProfileBG
+              url={'https://static.xiguacity.cn/h1t86b7fg6c7k1qngo8i1hc1/static/media/mobile-bg.dc8c7967.png'}
+            ></ProfileBG>
+          {/if}
+        </div>
 
-      <div
-        class="bg-bg-secondary/50 relative z-10 mx-auto -mt-16 w-[90%] rounded-lg pt-5 shadow backdrop-blur-[20px]"
-      >
-        <div class="flex-col px-6 pb-6">
-          <!-- 头像 自我介绍 -->
-          <div class="relative -mt-2 flex flex-row flex-nowrap gap-4 md:mt-0">
-            <!-- 头像 -->
-            <div class="size-16 shrink-0 md:-mt-12 md:size-32">
+        <CardContent>
+          <div class="flex flex-row gap-8">
+            <div class="relative -top-8 size-24 shrink-0">
               {#if profile.avatar}
                 <AvatarImage url={profile.avatar} virtual={profile.virtualValue} />
               {:else}
@@ -94,27 +106,24 @@
               {/if}
             </div>
 
-            <!-- 头像右侧基本信息 -->
-            <div class="mt-0 ml-4 flex flex-col">
-              <h1 class="text-text-primary flex items-center gap-2 text-2xl font-bold">
-                {profile.name}
+            <div class="flex min-w-0 flex-1 flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h1 class="text-text-primary-on-bg text-2xl font-semibold">{profile.name}</h1>
                 <AuthRankDisplay rank={profile.identityAuthRank}></AuthRankDisplay>
-                <div class="text-text-secondary ml-4 text-sm">
-                  最后登录{new Date(profile.lastLoginAt).toLocaleString()}
-                </div>
-              </h1>
-              <p class="text-text-primary mt-1 text-xs">
-                CCW ID：{profile.studentNumber}
+              </div>
+              <p class="text-text-secondary text-xs">
+                CCW ID：{profile.studentNumber} · 最后登录 {new Date(
+                  profile.lastLoginAt,
+                ).toLocaleString()}
               </p>
-              <!-- 简介 -->
               {#if profile.bio}
                 <p
-                  class="text-text-primary mt-1 text-sm leading-relaxed text-balance wrap-anywhere break-all"
+                  class="text-text-primary-on-bg mt-2 text-sm leading-relaxed wrap-anywhere break-all"
                 >
                   {profile.bio}
                 </p>
               {:else}
-                <p class="text-text-primary mt-1 text-xs">这个人很懒，什么都没写~</p>
+                <p class="text-text-placeholder mt-2 text-xs">这个人很懒，什么都没写~</p>
               {/if}
               <div class="mt-2 flex">
                 <ApprovalDisplay oid={profile.studentOid} uid={profile.studentNumber} enlarge
@@ -123,97 +132,93 @@
             </div>
           </div>
 
-          <!-- 核心统计 -->
-          <div class="mt-6 grid grid-cols-4 gap-3 border-t border-white/10 pt-5 text-center">
+          <Separator class="my-8" />
+          <div class="grid grid-cols-2 gap-4 text-center sm:grid-cols-4">
             <ProfileDataView name="信誉分" data={profile.reputationScore?.score ?? -1} />
             <ProfileDataView name="作品数" data={profile.statistics?.homeworkCount ?? -1} />
             <ProfileDataView name="总获赞" data={likeCount} />
             <ProfileDataView name="作品获赞" data={profile.statistics?.likeHomeworkCount ?? -1} />
-          </div>
-
-          <!-- 社交统计 -->
-          <div class="mt-3 grid grid-cols-4 gap-3 border-t border-white/10 pt-4 text-center">
             <ProfileDataView name="被收藏" data={favoriteCount} />
             <ProfileDataView name="评论数" data={profile.commentCount} />
             <ProfileDataView name="粉丝数" data={followerCount} />
             <ProfileDataView name="关注数" data={followingCount} />
           </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
       <!-- 个人信息详情 -->
-      <div
-        class="bg-bg-secondary mx-auto mt-4 w-[90%] rounded-lg border border-white/10 px-6 py-5 shadow"
-      >
-        <h2 class="text-text-primary mb-4 text-lg font-semibold">个人信息</h2>
-        <div class="grid grid-cols-2 gap-4 text-sm md:grid-cols-3">
-          <div>
-            <div class="text-text-secondary">性别</div>
-            <div class="text-text-primary mt-1" title={profile.gender}>
-              {genderLabel(profile.gender, profile.hideGender)}
+      <Card class="mt-4">
+        <CardContent>
+          <h2 class="text-text-primary-on-bg text-lg font-semibold">个人信息</h2>
+          <div class="mt-4 grid grid-cols-2 gap-4 text-sm md:grid-cols-3">
+            <div>
+              <div class="text-text-secondary">性别</div>
+              <div class="text-text-primary-on-bg mt-1" title={profile.gender}>
+                {genderLabel(profile.gender, profile.hideGender)}
+              </div>
+            </div>
+            <div>
+              <div class="text-text-secondary">生日</div>
+              <div class="text-text-primary-on-bg mt-1" title={String(profile.birthday)}>
+                {formatBirthday(profile.birthday)}
+              </div>
+            </div>
+            <div>
+              <div class="text-text-secondary">加入天数</div>
+              <div class="text-text-primary-on-bg mt-1">
+                {profile.studentCreatedDays} 天
+              </div>
             </div>
           </div>
-          <div>
-            <div class="text-text-secondary">生日</div>
-            <div class="text-text-primary mt-1" title={String(profile.birthday)}>
-              {formatBirthday(profile.birthday)}
-            </div>
-          </div>
-          <div>
-            <div class="text-text-secondary">加入天数</div>
-            <div class="text-text-primary mt-1">
-              {profile.studentCreatedDays} 天
-            </div>
-          </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
       <!-- 个人简介详情 -->
-      <div
-        class="bg-bg-secondary mx-auto mt-4 w-[90%] rounded-lg border border-white/10 px-6 py-5 shadow"
-      >
-        <h2 class="text-text-primary mb-4 text-lg font-semibold">个人介绍</h2>
-        {#if profile.extraInfo}
-          <div class="space-y-4 text-sm">
-            {#if profile.extraInfo.learnedProgrammingLanguages}
-              <div>
-                <div class="text-text-primary">掌握语言</div>
-                <div class="mt-2 flex flex-wrap gap-2">
-                  {#each profile.extraInfo.learnedProgrammingLanguages.split(/[,，]/) as lang}
-                    {#if lang.trim()}
-                      <span
-                        class="text-text-primary/80 rounded-full bg-indigo-500/20 px-2.5 py-1 text-xs"
+      {#if profile.extraInfo}
+        <Card class="mt-4">
+          <CardContent>
+            <h2 class="text-text-primary-on-bg text-lg font-semibold">个人介绍</h2>
+            <div class="mt-4 flex flex-col gap-5 text-sm">
+              {#if languages.length}
+                <div>
+                  <div class="text-text-primary-on-bg font-medium">掌握语言</div>
+                  <ChipSet chips={languages} nonInteractive>
+                    {#snippet chip(chip: string)}
+                      <Chip
+                        {chip}
+                        class="bg-bg-tertiary! text-text-primary-on-bg! hover:text-text-primary-on-bg!"
                       >
-                        {lang.trim()}
-                      </span>
-                    {/if}
-                  {/each}
+                        <ChipText>{chip}</ChipText>
+                      </Chip>
+                    {/snippet}
+                  </ChipSet>
                 </div>
-              </div>
-            {/if}
-            {#if profile.extraInfo.hobbies}
-              <div>
-                <div class="text-text-primary">兴趣爱好</div>
-                <div class="mt-2 flex flex-wrap gap-2">
-                  {#each profile.extraInfo.hobbies.split(/[,，]/) as hobby}
-                    {#if hobby.trim()}
-                      <span
-                        class="text-text-primary/80 rounded-full bg-purple-500/20 px-2.5 py-1 text-xs"
+              {/if}
+              {#if hobbies.length}
+                <div>
+                  <div class="text-text-primary-on-bg font-medium">兴趣爱好</div>
+                  <ChipSet chips={hobbies} nonInteractive>
+                    {#snippet chip(chip: string)}
+                      <Chip
+                        {chip}
+                        class="bg-bg-tertiary! text-text-primary-on-bg! hover:text-text-primary-on-bg!"
                       >
-                        {hobby.trim()}
-                      </span>
-                    {/if}
-                  {/each}
+                        <ChipText>{chip}</ChipText>
+                      </Chip>
+                    {/snippet}
+                  </ChipSet>
                 </div>
-              </div>
-            {/if}
-            {#if profile.extraInfo.selfIntroduction}
-              <span class="text-text-primary">自我介绍</span>
-              <RenderHTML text={profile.extraInfo.selfIntroduction}></RenderHTML>
-            {/if}
-          </div>
-        {/if}
-      </div>
+              {/if}
+              {#if profile.extraInfo.selfIntroduction}
+                <div>
+                  <div class="text-text-primary-on-bg font-medium">自我介绍</div>
+                  <RenderHTML text={profile.extraInfo.selfIntroduction}></RenderHTML>
+                </div>
+              {/if}
+            </div>
+          </CardContent>
+        </Card>
+      {/if}
     </div>
   {/if}
 {:else if error}

@@ -15,6 +15,8 @@ server
 .deno-deploy
 bin
 static/open-ccw.exe
+static/smui.css
+static/smui-dark.css
 
 # OS
 .DS_Store

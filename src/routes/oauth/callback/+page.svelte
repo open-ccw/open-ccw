@@ -47,11 +47,11 @@
         >
           <span class="text-error text-2xl font-bold">!</span>
         </div>
-        <h2 class="text-text-primary mb-3 text-2xl font-bold">授权失败</h2>
+        <h2 class="text-text-primary-on-bg mb-3 text-2xl font-bold">授权失败</h2>
         <p class="text-text-secondary mb-6 text-sm break-all">{error}</p>
         <a
           href="/"
-          class="bg-bg-tertiary text-text-primary hover:bg-border inline-block rounded-lg px-6 py-3 font-medium transition-colors"
+          class="bg-bg-tertiary text-text-primary-on-bg hover:bg-border inline-block rounded-lg px-6 py-3 font-medium transition-colors"
         >
           返回首页
         </a>
@@ -61,7 +61,7 @@
         <div
           class="border-border border-t-primary mx-auto mb-6 h-12 w-12 animate-spin rounded-full border-4"
         ></div>
-        <h2 class="text-text-primary mb-3 text-2xl font-bold">正在完成授权</h2>
+        <h2 class="text-text-primary-on-bg mb-3 text-2xl font-bold">正在完成授权</h2>
         <p class="text-text-secondary text-sm">正在验证授权信息，请稍候...</p>
       </div>
     {/if}

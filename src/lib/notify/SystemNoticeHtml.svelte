@@ -47,7 +47,7 @@
 </script>
 
 <div
-  class="text-text-primary [&_a]:text-primary leading-relaxed text-wrap wrap-anywhere whitespace-break-spaces [&_a]:underline"
+  class="text-text-primary-on-bg [&_a]:text-primary leading-relaxed text-wrap wrap-anywhere whitespace-break-spaces [&_a]:underline"
 >
   {@html safeHtml}
 </div>

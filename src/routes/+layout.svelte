@@ -1,9 +1,8 @@
 <script lang="ts">
-  import './layout.css';
+  import './tailwind.css';
+  import './layout.scss';
   import favicon from '#lib/assets/favicon.svg';
   import '#lib/api.ts';
-  let { children } = $props();
-
   import { onMount } from 'svelte';
   import { browser, dev } from '$app/env';
   import { refreshTokenIfExpired, startTokenRefreshTimer } from '#lib/oauth/refresh.ts';
@@ -12,6 +11,39 @@
   import { toast } from '#lib';
   import ToastHost from '#lib/toast/ToastHost.svelte';
   import SiteFooter from '#lib/SiteFooter.svelte';
+  import Drawer, { AppContent, Content as DrawerContent, Scrim } from '@smui/drawer';
+  import PageHeader from '#lib/PageHeader.svelte';
+  import HeaderMenu from '#lib/header/HeaderMenu.svelte';
+  import { logout } from '#lib/auth/tokenStore';
+  import { goto } from '$app/navigation';
+  import TopAppBar, { AutoAdjust } from '@smui/top-app-bar';
+
+  let { children } = $props();
+  let openDrawer = $state(false);
+  let topBar = $state<TopAppBar | null>(null);
+
+  $effect(() => {
+    if (!browser || !openDrawer) return;
+
+    const previousOverflow = document.body.style.overflow;
+    const previousPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.body.style.paddingRight = previousPaddingRight;
+    };
+  });
+
+  async function handleLogout() {
+    await logout();
+    openDrawer = false;
+    await goto('/');
+  }
 
   async function setupServiceWorker(): Promise<void> {
     if (!browser || !('serviceWorker' in navigator)) {
@@ -69,5 +101,18 @@
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon" />
 </svelte:head>
 <ToastHost />
-{@render children()}
+<Drawer variant="modal" fixed bind:open={openDrawer}>
+  <DrawerContent>
+    <HeaderMenu onclose={() => (openDrawer = false)} onlogout={handleLogout}></HeaderMenu>
+  </DrawerContent>
+</Drawer>
+<Scrim fixed></Scrim>
+<PageHeader bind:menuOpen={openDrawer} bind:topAppBar={topBar}></PageHeader>
+<AppContent class="z-0">
+  <AutoAdjust topAppBar={topBar}>
+    <main>
+      {@render children()}
+    </main>
+  </AutoAdjust>
+</AppContent>
 <SiteFooter />

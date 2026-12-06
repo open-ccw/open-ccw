@@ -36,7 +36,7 @@
   {#each $toastItems as item (item.id)}
     <button
       type="button"
-      class="border-border bg-bg/80 text-text-primary pointer-events-auto box-border flex w-75 cursor-pointer items-center rounded-xl border px-4 py-3 text-left text-[15px] leading-relaxed font-medium shadow-[0_8px_24px_rgba(0,0,0,0.25),0_2px_6px_rgba(0,0,0,0.12)] backdrop-blur-[5px]"
+      class="border-border bg-bg/80 text-text-primary-on-bg pointer-events-auto box-border flex w-75 cursor-pointer items-center rounded-xl border px-4 py-3 text-left text-[15px] leading-relaxed font-medium shadow-[0_8px_24px_rgba(0,0,0,0.25),0_2px_6px_rgba(0,0,0,0.12)] backdrop-blur-[5px]"
       aria-label={`${item.msg}，点击复制到剪贴板`}
       onclick={() => copyToast(item)}
       in:fly={{ x: 340, duration: 420, easing: backOut }}

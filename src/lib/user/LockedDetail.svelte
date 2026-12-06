@@ -32,20 +32,20 @@
         <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
       </svg>
     </div>
-    <h2 class="text-text-primary text-xl font-bold">该用户已被封禁</h2>
+    <h2 class="text-text-primary-on-bg text-xl font-bold">该用户已被封禁</h2>
     <p class="text-text-secondary mt-2 text-sm">该账号因违反ccw社区规范被封禁</p>
     <div class="mt-5 space-y-2 text-sm">
       <div class="flex items-center justify-between gap-2">
         <span class="text-text-placeholder">封禁时间</span>
-        <span class="text-text-primary">{formatLockTime(lockDetail.createdAt)}</span>
+        <span class="text-text-primary-on-bg">{formatLockTime(lockDetail.createdAt)}</span>
       </div>
       <div class="flex items-center justify-between gap-2">
         <span class="text-text-placeholder">解封时间</span>
-        <span class="text-text-primary">{formatLockTime(lockDetail.unlocksAt)}</span>
+        <span class="text-text-primary-on-bg">{formatLockTime(lockDetail.unlocksAt)}</span>
       </div>
       <div class="flex items-center justify-between gap-2">
         <span class="text-text-placeholder">最后登录</span>
-        <span class="text-text-primary">{formatLockTime(profile?.lastLoginAt ?? -1)}</span>
+        <span class="text-text-primary-on-bg">{formatLockTime(profile?.lastLoginAt ?? -1)}</span>
       </div>
     </div>
   </div>

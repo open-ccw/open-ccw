@@ -1,0 +1,23 @@
+@use '@smui/common/theme/color-palette';
+
+@use '@smui/common/theme/index' as theme with (
+  $primary: #14947b,
+  $secondary: #b4f8ff,
+  $surface: #ffffff,
+  $background: #f3f3f6,
+  $on-primary: #fff,
+  $error: color-palette.$red-500
+);
+
+@use '@smui/common/typography/mdc-typography';
+@use '@smui-extra/badge/style';
+@use '@smui/common/theme/styles';
+
+@use '@smui/data-table/styles/data-table-theme' as data-table-theme with (
+  $header-row-text-color: #2a2c36,
+  $row-text-color: #2a2c36,
+  $divider-color: #c4c5d4,
+  $stroke-color: #c4c5d4
+);
+
+@include data-table-theme.max-height(70vh);

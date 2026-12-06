@@ -2,4 +2,4 @@
   const { text } = $props();
 </script>
 
-<p class="text-text-primary text-wrap">{text}</p>
+<p class="text-text-primary-on-bg text-wrap">{text}</p>

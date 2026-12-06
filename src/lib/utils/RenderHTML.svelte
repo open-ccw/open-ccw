@@ -43,19 +43,19 @@
   </div>
   {#if renderAsHTML}
     <div
-      class="bg-bg text-text-primary [&_a]:text-primary mt-1 rounded-lg p-4 leading-relaxed text-wrap wrap-anywhere whitespace-break-spaces [&_a]:underline"
+      class="bg-bg text-text-primary-on-bg [&_a]:text-primary mt-1 rounded-lg p-4 leading-relaxed text-wrap wrap-anywhere whitespace-break-spaces [&_a]:underline"
     >
       {@html safeHTML}
     </div>
   {:else if previewSafeHTML}
     <p
-      class="text-text-primary mt-1 leading-relaxed text-wrap wrap-anywhere whitespace-break-spaces"
+      class="text-text-primary-on-bg mt-1 leading-relaxed text-wrap wrap-anywhere whitespace-break-spaces"
     >
       {safeHTML}
     </p>
   {:else}
     <p
-      class="text-text-primary mt-1 leading-relaxed text-wrap wrap-anywhere whitespace-break-spaces"
+      class="text-text-primary-on-bg mt-1 leading-relaxed text-wrap wrap-anywhere whitespace-break-spaces"
     >
       {text}
     </p>

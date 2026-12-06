@@ -3,7 +3,7 @@
 </script>
 
 <div
-  class="bg-logo size-full"
+  class="bg-text-on-primary size-full"
   style:mask-image="url({icon})"
   style:-webkit-mask-image="url({icon})"
   style:mask-size="contain"

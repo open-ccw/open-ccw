@@ -8,7 +8,7 @@
 
 {#if $authStatus === 'authenticated' && currentUser}
   <div class="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-6">
-    <h1 class="text-text-primary text-center text-lg font-bold">个人设置</h1>
+    <h1 class="text-text-primary-on-bg text-center text-lg font-bold">个人设置</h1>
 
     <div
       class="bg-bg-secondary border-border divide-border flex flex-col divide-y rounded-lg border"
@@ -16,7 +16,7 @@
       <!-- 头像 -->
       <div class="flex items-center justify-between gap-4 p-4">
         <div class="flex flex-col gap-0.5">
-          <span class="text-text-primary text-sm font-semibold">头像</span>
+          <span class="text-text-primary-on-bg text-sm font-semibold">头像</span>
           <span class="text-text-placeholder text-xs">点击右侧头像更换</span>
         </div>
         <ChangeAvatar />
@@ -25,7 +25,7 @@
       <!-- 用户名 -->
       <div class="flex items-center justify-between gap-4 p-4">
         <div class="flex min-w-0 flex-col gap-0.5">
-          <span class="text-text-primary text-sm font-semibold">用户名</span>
+          <span class="text-text-primary-on-bg text-sm font-semibold">用户名</span>
           <span class="text-text-placeholder truncate text-xs">{currentUser.name}</span>
         </div>
         <button
@@ -38,7 +38,7 @@
       <!-- 生日 -->
       <div class="flex items-center justify-between gap-4 p-4">
         <div class="flex min-w-0 flex-col gap-0.5">
-          <span class="text-text-primary text-sm font-semibold">生日</span>
+          <span class="text-text-primary-on-bg text-sm font-semibold">生日</span>
           <span class="text-text-placeholder truncate text-xs">未设置</span>
         </div>
         <button
@@ -52,7 +52,7 @@
       <!-- 性别 -->
       <div class="flex items-center justify-between gap-4 p-4">
         <div class="flex min-w-0 flex-col gap-0.5">
-          <span class="text-text-primary text-sm font-semibold">性别</span>
+          <span class="text-text-primary-on-bg text-sm font-semibold">性别</span>
           <span class="text-text-placeholder truncate text-xs">未设置</span>
         </div>
         <button
@@ -66,7 +66,7 @@
       <!-- 个性签名 -->
       <div class="flex items-center justify-between gap-4 p-4">
         <div class="flex min-w-0 flex-col gap-0.5">
-          <span class="text-text-primary text-sm font-semibold">个性签名</span>
+          <span class="text-text-primary-on-bg text-sm font-semibold">个性签名</span>
           <span class="text-text-placeholder truncate text-xs">未设置</span>
         </div>
         <button
@@ -80,7 +80,7 @@
       <!-- 学过的编程语言 -->
       <div class="flex items-center justify-between gap-4 p-4">
         <div class="flex min-w-0 flex-col gap-0.5">
-          <span class="text-text-primary text-sm font-semibold">学过的编程语言</span>
+          <span class="text-text-primary-on-bg text-sm font-semibold">学过的编程语言</span>
           <span class="text-text-placeholder truncate text-xs">未设置</span>
         </div>
         <button
@@ -94,7 +94,7 @@
       <!-- 爱好 -->
       <div class="flex items-center justify-between gap-4 p-4">
         <div class="flex min-w-0 flex-col gap-0.5">
-          <span class="text-text-primary text-sm font-semibold">爱好</span>
+          <span class="text-text-primary-on-bg text-sm font-semibold">爱好</span>
           <span class="text-text-placeholder truncate text-xs">未设置</span>
         </div>
         <button
@@ -108,7 +108,7 @@
   </div>
 {:else if $authStatus === 'unknown'}
   <div class="mx-auto flex w-full max-w-xl flex-col gap-4 px-4 py-6">
-    <h1 class="text-text-primary text-center text-lg font-bold">个人设置</h1>
+    <h1 class="text-text-primary-on-bg text-center text-lg font-bold">个人设置</h1>
     <div
       class="bg-bg-secondary border-border h-40 w-full animate-pulse rounded-lg border"
       aria-hidden="true"

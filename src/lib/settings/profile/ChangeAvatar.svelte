@@ -49,7 +49,7 @@
   >
     <AvatarImage url={$user.avatar}></AvatarImage>
     <div
-      class="bg-bg/70 text-text-primary relative top-0 flex size-24 items-center justify-center transition-all group-hover:-top-24"
+      class="bg-bg/70 text-text-primary-on-bg relative top-0 flex size-24 items-center justify-center transition-all group-hover:-top-24"
     >
       修改头像
     </div>
@@ -68,7 +68,7 @@
       onkeydown={null}
     >
       <div class="bg-bg border-border flex w-64 flex-col rounded-lg border p-4 pt-2">
-        <div class="text-text-primary border-border border-b pb-2 text-xl">修改头像</div>
+        <div class="text-text-primary-on-bg border-border border-b pb-2 text-xl">修改头像</div>
         <div class="flex w-full justify-center">
           <div class="relative z-0 mt-2 flex w-48 flex-row justify-center">
             <img src={selectedUrl} alt="avatar" class="absolute z-0 size-full" />
