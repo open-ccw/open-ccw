@@ -2,6 +2,7 @@
   import DOMPurify from 'dompurify';
   import { default_purify_config } from '#lib/utils/purifyConfig';
   import type { ApprovalTagType } from './approvalType';
+  import Tooltip, { Content, Title, Wrapper } from '@smui/tooltip';
 
   let {
     tag,
@@ -14,7 +15,7 @@
   } = $props();
 </script>
 
-<div class="group relative mr-1 ml-1 flex w-fit flex-col items-center">
+<Wrapper rich class="group mr-1 ml-1 flex w-fit flex-col items-center">
   <button
     type="button"
     onclick={() => {
@@ -30,27 +31,28 @@
       <img
         src={tag.approvalTag.mediumImage}
         alt={tag.approvalTagName}
-        class="{size} fliter opacity-50 blur-[1px] group-hover:opacity-100 group-hover:blur-none"
+        class="{size} opacity-50 blur-[1px] group-hover:opacity-100 group-hover:blur-none"
       />
     {/if}
   </button>
-  <div
-    class="flex w-fit scale-0 opacity-0 transition-opacity group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:scale-100 group-hover:opacity-100 {size ==
-    'h-6'
-      ? 'top-6'
-      : 'top-7'} bg-bg-secondary absolute z-20 float-left gap-2 rounded-lg border border-white/10 p-2 shadow shadow-black/30"
-  >
-    <!-- 雷霆大icon -->
-    <div class="bg-bg-secondary size-16 shrink-0 rounded-lg border border-white/10">
-      <img src={tag.approvalTag.mediumImage} alt="" aria-hidden="true" />
-    </div>
-    <!-- 雷霆介绍 -->
-    <div class="flex w-48 flex-col gap-1">
-      <p class="text-text-primary-on-bg text-xs font-bold">{tag.approvalTagName}</p>
-      <p class="text-text-primary-on-bg text-xs">
-        {@html DOMPurify.sanitize(tag.approvalTag.description, default_purify_config)}
-      </p>
-      <p class="text-text-secondary text-xs">{tag.approvalTag.prerequisite}</p>
-    </div>
-  </div>
-</div>
+
+  <Tooltip showDelay={200} hideDelay={200}>
+    <Title>{tag.approvalTagName}</Title>
+    <Content>
+      <div class="flex gap-3">
+        <img
+          src={tag.approvalTag.mediumImage}
+          alt=""
+          aria-hidden="true"
+          class="size-16 shrink-0 rounded-lg"
+        />
+        <div class="flex flex-col gap-1">
+          <p class="text-sm leading-relaxed">
+            {@html DOMPurify.sanitize(tag.approvalTag.description, default_purify_config)}
+          </p>
+          <p class="text-xs opacity-70">{tag.approvalTag.prerequisite}</p>
+        </div>
+      </div>
+    </Content>
+  </Tooltip>
+</Wrapper>
