@@ -8,58 +8,13 @@
   --font-family-inter: 'Inter', sans-serif;
 
   --color-primary: var(--mdc-theme-primary);
-  --color-primary-hover: var(--mdc-theme-primary-hover);
-  --color-primary-active: var(--mdc-theme-primary-active);
-  --color-on-primary: var(--mdc-theme-on-primary);
-  --color-secondary: var(--mdc-theme-secondary);
+  --color-error: var(--color-red-500);
 
-  --color-success: var(--mdc-theme-success);
-  --color-success-light: var(--mdc-theme-success-light);
-  --color-error: var(--mdc-theme-error);
-  --color-error-light: var(--mdc-theme-error-light);
-  --color-warning: var(--mdc-theme-warning);
-  --color-warning-light: var(--mdc-theme-warning-light);
-  --color-info: var(--mdc-theme-info);
-  --color-info-light: var(--mdc-theme-info-light);
-  --color-star: var(--mdc-theme-star);
+  --color-text-on-primary: var(--mdc-theme-on-primary);
 
-  --color-text-primary: var(--mdc-theme-text-primary-on-background);
-  --color-text-secondary: var(--mdc-theme-text-secondary-on-background);
-  --color-text-placeholder: var(--mdc-theme-text-hint-on-background);
-  --color-text-disabled: var(--mdc-theme-text-disabled-on-background);
-  --color-text-link: var(--mdc-theme-text-link);
-  --color-logo: var(--mdc-theme-logo);
-
-  --color-border: var(--mdc-theme-outline);
-  --color-border-strong: var(--mdc-theme-outline-strong);
-  --color-primary-outline-focus: var(--mdc-theme-outline-focus);
+  --color-text-primary-on-bg: var(--mdc-theme-text-primary-on-background);
+  --color-text-secondary-on-bg: var(--mdc-theme-text-secondary-on-background);
+  --color-text-hint-on-bg: var(--mdc-theme-text-hint-on-background);
 
   --color-bg: var(--mdc-theme-background);
-  --color-bg-secondary: var(--mdc-theme-surface-container);
-  --color-bg-tertiary: var(--mdc-theme-surface-container-high);
-  --color-header: var(--mdc-theme-header);
-
-  --shadow-left: -2px 0px 5px -3px rgba(0, 0, 0, 0.75);
-
-  --animate-spin-slow: spin-slow 15s linear infinite;
-  --animate-tilt: tilt 5s linear infinite;
-
-  @keyframes spin-slow {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
-  @keyframes tilt {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    25% {
-      transform: rotate(-10deg);
-    }
-    75% {
-      transform: rotate(10deg);
-    }
-  }
 }

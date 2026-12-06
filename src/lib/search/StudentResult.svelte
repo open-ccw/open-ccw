@@ -18,7 +18,7 @@
       </div>
     {/if}
     <div class="min-w-0 flex-1">
-      <div class="text-text-primary truncate font-medium">
+      <div class="text-text-primary-on-bg truncate font-medium">
         {item.name.replaceAll('<em>', '').replaceAll('</em>', '')}
       </div>
       {#if item.bio}

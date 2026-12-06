@@ -169,7 +169,7 @@
   {#if html}
     <SystemNoticeHtml text={html} />
   {:else if page.title}
-    <span class="text-text-primary font-medium">{page.title}</span>
+    <span class="text-text-primary-on-bg font-medium">{page.title}</span>
   {:else}
     {@render ____TODO_RAW(page)}
   {/if}
@@ -602,7 +602,7 @@
 {/snippet}
 
 {#snippet sessionCreated(page: NotificationView)}
-  <span class="text-text-primary">{page.comment || page.title}</span>
+  <span class="text-text-primary-on-bg">{page.comment || page.title}</span>
 {/snippet}
 
 {#snippet communityActivity(page: NotificationView)}
@@ -642,11 +642,11 @@
   {@const detail = page.content?.comments || page.comment || ''}
   <div class="flex w-full flex-col gap-2">
     <div class="*:inline">
-      <span class="text-text-primary font-semibold">{title}</span>
+      <span class="text-text-primary-on-bg font-semibold">{title}</span>
       {#if subjectUrl}
         <NotificationSubjectLink href={subjectUrl}>{subject}</NotificationSubjectLink>
       {:else}
-        <span class="text-text-primary font-medium">{subject}</span>
+        <span class="text-text-primary-on-bg font-medium">{subject}</span>
       {/if}
     </div>
     {#if detail}
@@ -663,7 +663,7 @@
   {@const detail = page.content?.comments || page.comment || ''}
   <div class="flex w-full flex-col gap-2">
     <div class="*:inline">
-      <span class="text-text-primary font-semibold">{page.title || '作品审核通知'}</span>
+      <span class="text-text-primary-on-bg font-semibold">{page.title || '作品审核通知'}</span>
     </div>
     {#if detail}
       <div

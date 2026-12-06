@@ -47,7 +47,7 @@
 
       <div class="min-w-0 pl-14">
         <div class="mb-2 flex flex-row gap-2">
-          <div class="text-text-primary truncate text-sm font-medium">{data.user.name}</div>
+          <div class="text-text-primary-on-bg truncate text-sm font-medium">{data.user.name}</div>
           {#if badges.length > 0}
             <div class="flex flex-wrap gap-1">
               {#each badges as tag (tag.id)}
@@ -74,9 +74,11 @@
       {#if stats}
         <div class="text-text-secondary mt-2 flex gap-4 text-xs">
           <span>
-            关注 <span class="text-text-primary font-medium">{stats.followingCount}</span>
+            关注 <span class="text-text-primary-on-bg font-medium">{stats.followingCount}</span>
           </span>
-          <span>粉丝 <span class="text-text-primary font-medium">{stats.followerCount}</span></span>
+          <span>
+            粉丝 <span class="text-text-primary-on-bg font-medium">{stats.followerCount}</span>
+          </span>
         </div>
       {/if}
     </div>

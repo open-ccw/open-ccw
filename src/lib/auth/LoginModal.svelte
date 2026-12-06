@@ -164,7 +164,7 @@
       class="bg-bg-secondary/70 w-108 rounded-xl border border-white/20 p-8 shadow-2xl backdrop-blur-[10px]"
     >
       <div class="mb-4 flex items-center justify-between">
-        <h2 class="text-text-primary text-2xl font-bold">登录</h2>
+        <h2 class="text-text-primary-on-bg text-2xl font-bold">登录</h2>
         <div class="h-6 w-6">
           <CancelButton
             onclick={() => {
@@ -210,7 +210,9 @@
                   />
                 </div>
                 {#if account.displayName}
-                  <span class="text-text-primary w-full truncate text-center text-xs font-medium">
+                  <span
+                    class="text-text-primary-on-bg w-full truncate text-center text-xs font-medium"
+                  >
                     {account.displayName}
                   </span>
                 {/if}
@@ -254,7 +256,7 @@
 
         {#if selectedAccount}
           <div>
-            <label for="password" class="text-text-primary mb-2 block text-sm">
+            <label for="password" class="text-text-primary-on-bg mb-2 block text-sm">
               密钥<span class="text-text-secondary ml-1 text-xs">
                 （已启用快捷登录的账号可留空）
               </span>
@@ -265,7 +267,7 @@
               bind:value={passkey}
               autocomplete="current-password"
               placeholder="请输入密钥"
-              class="bg-bg border-border-strong text-text-primary focus:border-primary w-full rounded-lg border p-3 transition-colors focus:outline-none"
+              class="bg-bg border-border-strong text-text-primary-on-bg focus:border-primary w-full rounded-lg border p-3 transition-colors focus:outline-none"
             />
           </div>
 
@@ -278,7 +280,7 @@
             />
             <span
               class="text-sm leading-relaxed transition-colors {trustDevice
-                ? 'text-text-primary'
+                ? 'text-text-primary-on-bg'
                 : 'text-text-secondary'}"
             >
               信任此设备，启用快捷登录
@@ -289,7 +291,7 @@
         <button
           type="submit"
           disabled={submitting || accounts.length === 0}
-          class="bg-bg border-primary text-text-primary hover:bg-success/10 active:bg-primary w-full cursor-pointer rounded-lg border-2 p-3 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
+          class="bg-bg border-primary text-text-primary-on-bg hover:bg-success/10 active:bg-primary w-full cursor-pointer rounded-lg border-2 p-3 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50"
         >
           {submitting ? '登录中...' : '登录'}
         </button>

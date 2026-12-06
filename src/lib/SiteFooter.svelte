@@ -10,13 +10,13 @@
 </script>
 
 <BottomAppBar variant="static">
-  <div class="text-text-placeholder m-auto w-fit">
+  <div class="text-text-secondary-on-bg mdc-typography--caption m-auto w-fit">
     <Text>域名由</Text>
     <a
       href={DIGITALPLAT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      class="text-text-secondary hover:text-text-primary underline transition-colors duration-100"
+      class="text-text-hint-on-bg hover:text-text-secondary-on-bg underline transition-colors duration-100"
     >
       DigitalPlat FreeDomain
     </a>
@@ -25,7 +25,7 @@
       href={CLOUDFLARE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      class="text-text-secondary hover:text-text-primary underline transition-colors duration-100"
+      class="text-text-hint-on-bg hover:text-text-secondary-on-bg underline transition-colors duration-100"
     >
       Cloudflare Workers
     </a>

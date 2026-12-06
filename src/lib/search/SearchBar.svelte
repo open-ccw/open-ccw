@@ -35,7 +35,7 @@
       type="search"
       placeholder="搜索作品、用户、文章、星球..."
       bind:value
-      class="bg-bg-secondary border-border text-text-primary placeholder-text-placeholder focus:border-primary h-12 w-full rounded-lg border pr-4 pl-12 shadow-sm transition-colors duration-100 outline-none"
+      class="bg-bg-secondary border-border text-text-primary-on-bg placeholder-text-placeholder focus:border-primary h-12 w-full rounded-lg border pr-4 pl-12 shadow-sm transition-colors duration-100 outline-none"
     />
     <button
       type="submit"

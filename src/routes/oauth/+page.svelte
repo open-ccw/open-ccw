@@ -124,11 +124,11 @@
         >
           <span class="text-error text-2xl font-bold">!</span>
         </div>
-        <h2 class="text-text-primary mb-3 text-2xl font-bold">授权发起失败</h2>
+        <h2 class="text-text-primary-on-bg mb-3 text-2xl font-bold">授权发起失败</h2>
         <p class="text-text-secondary mb-6 text-sm break-all">{error}</p>
         <a
           href="/"
-          class="bg-bg-tertiary text-text-primary hover:bg-border inline-block rounded-lg px-6 py-3 font-medium transition-colors"
+          class="bg-bg-tertiary text-text-primary-on-bg hover:bg-border inline-block rounded-lg px-6 py-3 font-medium transition-colors"
         >
           返回首页
         </a>
@@ -137,10 +137,10 @@
       <div
         class="border-border border-t-primary mx-auto mb-6 h-12 w-12 animate-spin rounded-full border-4"
       ></div>
-      <h2 class="text-text-primary mb-3 text-2xl font-bold">正在准备登录</h2>
+      <h2 class="text-text-primary-on-bg mb-3 text-2xl font-bold">正在准备登录</h2>
       <p class="text-text-secondary text-sm">正在初始化 OAuth 授权请求...</p>
     {:else}
-      <h2 class="text-text-primary mb-3 text-2xl font-bold">CCW 登录</h2>
+      <h2 class="text-text-primary-on-bg mb-3 text-2xl font-bold">CCW 登录</h2>
       <ol
         class="text-text-secondary mb-6 list-inside list-decimal space-y-1 text-left text-sm leading-relaxed"
       >
@@ -169,7 +169,7 @@
 
       <div class="flex flex-col gap-3 text-left">
         <textarea
-          class="border-border text-text-primary focus:ring-primary-outline-focus w-full rounded-lg border p-3 text-sm break-all focus:ring-2 focus:outline-none"
+          class="border-border text-text-primary-on-bg focus:ring-primary-outline-focus w-full rounded-lg border p-3 text-sm break-all focus:ring-2 focus:outline-none"
           rows="3"
           placeholder="粘贴回调地址 (http://127.0.0.1:.../oauth/callback?code=...)"
           bind:value={pasted}></textarea>

@@ -35,18 +35,18 @@
         {const senderName = page.senderInfo?.name || page.senderName}
         <a
           href="/user/{senderOid}"
-          class="text-text-primary hover:text-info truncate text-sm font-semibold"
+          class="text-text-primary-on-bg hover:text-info truncate text-sm font-semibold"
         >
           {senderName}
         </a>
       {:else}
-        <span class="text-text-primary text-sm font-semibold">系统通知</span>
+        <span class="text-text-primary-on-bg text-sm font-semibold">系统通知</span>
       {/if}
       <div class="flex shrink-0 items-center gap-2">
         {#if sessionId}
           <a
             href="/settings/auth?session={sessionId}"
-            class="text-text-secondary hover:text-text-primary inline-flex items-center gap-0.5 text-xs underline underline-offset-2 transition-colors duration-100"
+            class="text-text-secondary hover:text-text-primary-on-bg inline-flex items-center gap-0.5 text-xs underline underline-offset-2 transition-colors duration-100"
             title="跳转到设备管理并定位到此登录会话"
           >
             <svg

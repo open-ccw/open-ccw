@@ -74,7 +74,7 @@
   - SMUI 组件自带 Material 3 的 padding、圆角、ripple 与无障碍语义，**不要用 Tailwind 的 `p-*` / `rounded-*` 覆盖其结构样式**，仅允许覆盖颜色与排版（`text-*`、`bg-*`、语义 token）。
   - 确需自研组件时（如落地页的信息卡片），从 SMUI 的 `Card` / `Paper` 派生或在其基础上叠加 Tailwind 排版类，不要从零手搓 Material 视觉。
   - SMUI 的样式由 `npm run theme` 编译进 `static/smui.css` / `static/smui-dark.css`，`smui-theme` 会自动收集所有已安装 `@smui/*` 与 `@smui-extra/*` 包的样式；新增依赖后需重跑 `npm run theme`，不要手工往 `src/theme/*.scss` 里追加组件样式。
-- 简约风格，浅色主题为基准；深色模式通过 `@custom-variant dark` + `.dark` 类实现，颜色一律走 `tailwind.css` 里的语义 token（`bg-bg`、`text-text-primary`、`border-border` 等），禁止硬编码色值，白名单场景（第三方组件配色）除外。
+- 简约风格，浅色主题为基准；深色模式通过 `@custom-variant dark` + `.dark` 类实现，颜色一律走 `tailwind.css` 里的语义 token（`bg-bg`、`text-text-primary-on-bg`、`border-border` 等），禁止硬编码色值，白名单场景（第三方组件配色）除外。
 - 统一小圆角：`rounded` / `rounded-lg`，禁止混用大圆角与异形圆角。
 - !!除特别小的以外按钮使用 rounded-lg!!
 - 禁止使用渐变色（`bg-gradient-*` 禁用）。

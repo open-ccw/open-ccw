@@ -1,4 +1,6 @@
 <script lang="ts">
+  import Badge from '@smui-extra/badge';
+
   let {
     open,
     redDot,
@@ -40,8 +42,6 @@
     </span>
   </md-icon-button>
   {#if redDot}
-    <span
-      class="bg-error pointer-events-none absolute top-0.5 right-0.5 size-2 rounded-full md:size-3"
-    ></span>
+    <Badge class="bg-error! min-h-2! min-w-2! p-0!"></Badge>
   {/if}
 </div>

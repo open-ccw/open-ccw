@@ -64,10 +64,12 @@
 
 <article class="mx-auto flex w-full max-w-3xl flex-col gap-8 px-4 py-12">
   <header class="flex flex-col gap-4">
-    <h1 class="text-text-primary text-3xl leading-snug font-bold">{article.title}</h1>
+    <h1 class="text-text-primary-on-bg text-3xl leading-snug font-bold">{article.title}</h1>
 
     <div class="text-text-secondary flex flex-wrap items-center gap-3 text-sm">
-      <div class="hover:text-text-primary flex items-center gap-2 transition-colors duration-100">
+      <div
+        class="hover:text-text-primary-on-bg flex items-center gap-2 transition-colors duration-100"
+      >
         <div class="size-8">
           <AvatarToProfile
             oid={article.author.oid}
@@ -108,7 +110,7 @@
     />
   {/if}
 
-  <div class="text-text-primary flex flex-col gap-4 text-base leading-relaxed">
+  <div class="text-text-primary-on-bg flex flex-col gap-4 text-base leading-relaxed">
     {#each blocks as block, index (index)}
       {#if block.type === 'atomic'}
         {#each block.segments as segment, segmentIndex (segmentIndex)}
@@ -121,11 +123,11 @@
           <p>{@render inline(block.segments)}</p>
         </blockquote>
       {:else if block.type === 'header-one' || block.type === 'header-two'}
-        <h2 class="text-text-primary mt-2 text-2xl font-bold">
+        <h2 class="text-text-primary-on-bg mt-2 text-2xl font-bold">
           {@render inline(block.segments)}
         </h2>
       {:else if block.type.startsWith('header-')}
-        <h3 class="text-text-primary mt-2 text-xl font-semibold">
+        <h3 class="text-text-primary-on-bg mt-2 text-xl font-semibold">
           {@render inline(block.segments)}
         </h3>
       {:else if block.type === 'unordered-list-item' || block.type === 'ordered-list-item'}

@@ -18,7 +18,7 @@
         item.href,
       )
         ? 'bg-primary text-bg font-semibold'
-        : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary'}"
+        : 'text-text-secondary hover:bg-bg-tertiary hover:text-text-primary-on-bg'}"
     >
       {item.label}
     </a>

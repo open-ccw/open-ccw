@@ -60,7 +60,7 @@
           改编
         </div>
       {/if}
-      <div class="text-text-primary truncate font-medium">{title}</div>
+      <div class="text-text-primary-on-bg truncate font-medium">{title}</div>
     </div>
 
     <div class="flex w-full flex-row justify-center">

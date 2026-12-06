@@ -108,7 +108,7 @@
 
             <div class="flex min-w-0 flex-1 flex-col gap-1">
               <div class="flex flex-wrap items-center gap-2">
-                <h1 class="text-text-primary text-2xl font-semibold">{profile.name}</h1>
+                <h1 class="text-text-primary-on-bg text-2xl font-semibold">{profile.name}</h1>
                 <AuthRankDisplay rank={profile.identityAuthRank}></AuthRankDisplay>
               </div>
               <p class="text-text-secondary text-xs">
@@ -117,7 +117,9 @@
                 ).toLocaleString()}
               </p>
               {#if profile.bio}
-                <p class="text-text-primary mt-2 text-sm leading-relaxed wrap-anywhere break-all">
+                <p
+                  class="text-text-primary-on-bg mt-2 text-sm leading-relaxed wrap-anywhere break-all"
+                >
                   {profile.bio}
                 </p>
               {:else}
@@ -147,23 +149,23 @@
       <!-- 个人信息详情 -->
       <Card class="mt-4">
         <CardContent>
-          <h2 class="text-text-primary text-lg font-semibold">个人信息</h2>
+          <h2 class="text-text-primary-on-bg text-lg font-semibold">个人信息</h2>
           <div class="mt-4 grid grid-cols-2 gap-4 text-sm md:grid-cols-3">
             <div>
               <div class="text-text-secondary">性别</div>
-              <div class="text-text-primary mt-1" title={profile.gender}>
+              <div class="text-text-primary-on-bg mt-1" title={profile.gender}>
                 {genderLabel(profile.gender, profile.hideGender)}
               </div>
             </div>
             <div>
               <div class="text-text-secondary">生日</div>
-              <div class="text-text-primary mt-1" title={String(profile.birthday)}>
+              <div class="text-text-primary-on-bg mt-1" title={String(profile.birthday)}>
                 {formatBirthday(profile.birthday)}
               </div>
             </div>
             <div>
               <div class="text-text-secondary">加入天数</div>
-              <div class="text-text-primary mt-1">
+              <div class="text-text-primary-on-bg mt-1">
                 {profile.studentCreatedDays} 天
               </div>
             </div>
@@ -175,16 +177,16 @@
       {#if profile.extraInfo}
         <Card class="mt-4">
           <CardContent>
-            <h2 class="text-text-primary text-lg font-semibold">个人介绍</h2>
+            <h2 class="text-text-primary-on-bg text-lg font-semibold">个人介绍</h2>
             <div class="mt-4 flex flex-col gap-5 text-sm">
               {#if languages.length}
                 <div>
-                  <div class="text-text-primary font-medium">掌握语言</div>
+                  <div class="text-text-primary-on-bg font-medium">掌握语言</div>
                   <ChipSet chips={languages} nonInteractive>
                     {#snippet chip(chip: string)}
                       <Chip
                         {chip}
-                        class="bg-bg-tertiary! text-text-primary! hover:text-text-primary!"
+                        class="bg-bg-tertiary! text-text-primary-on-bg! hover:text-text-primary-on-bg!"
                       >
                         <ChipText>{chip}</ChipText>
                       </Chip>
@@ -194,12 +196,12 @@
               {/if}
               {#if hobbies.length}
                 <div>
-                  <div class="text-text-primary font-medium">兴趣爱好</div>
+                  <div class="text-text-primary-on-bg font-medium">兴趣爱好</div>
                   <ChipSet chips={hobbies} nonInteractive>
                     {#snippet chip(chip: string)}
                       <Chip
                         {chip}
-                        class="bg-bg-tertiary! text-text-primary! hover:text-text-primary!"
+                        class="bg-bg-tertiary! text-text-primary-on-bg! hover:text-text-primary-on-bg!"
                       >
                         <ChipText>{chip}</ChipText>
                       </Chip>
@@ -209,7 +211,7 @@
               {/if}
               {#if profile.extraInfo.selfIntroduction}
                 <div>
-                  <div class="text-text-primary font-medium">自我介绍</div>
+                  <div class="text-text-primary-on-bg font-medium">自我介绍</div>
                   <RenderHTML text={profile.extraInfo.selfIntroduction}></RenderHTML>
                 </div>
               {/if}

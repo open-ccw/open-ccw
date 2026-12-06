@@ -68,7 +68,7 @@
     href={`/detail/${entity.data.creationId}`}
     class="border-border bg-bg-secondary text-text-secondary hover:bg-bg-tertiary flex items-center gap-3 rounded-lg border px-4 py-3 text-sm transition-colors duration-100"
   >
-    <span class="text-text-primary font-medium">作品卡片</span>
+    <span class="text-text-primary-on-bg font-medium">作品卡片</span>
     <span>在 Open CCW 中查看该作品</span>
   </a>
 {:else if entity.type === 'link' && cardUrl}
@@ -81,7 +81,7 @@
     {#if iconUrl}
       <img src={iconUrl} alt="" loading="lazy" class="size-4 shrink-0 rounded" />
     {/if}
-    <span class="text-text-primary min-w-0 truncate font-medium">
+    <span class="text-text-primary-on-bg min-w-0 truncate font-medium">
       {entity.data.title || cardHost}
     </span>
     <span class="ml-auto shrink-0 text-xs">{cardHost}</span>
@@ -91,7 +91,7 @@
     href={`/user/${authorUserId}`}
     class="border-border bg-bg-secondary text-text-secondary hover:bg-bg-tertiary flex items-center gap-3 rounded-lg border px-4 py-3 text-sm transition-colors duration-100"
   >
-    <span class="text-text-primary font-medium">用户卡片</span>
+    <span class="text-text-primary-on-bg font-medium">用户卡片</span>
     <span>查看该用户主页</span>
   </a>
 {/if}

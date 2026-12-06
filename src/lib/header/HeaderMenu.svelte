@@ -22,7 +22,7 @@
 {#if $authStatus === 'authenticated' && currentUser}
   <a
     href="/user/{currentUser.oid}"
-    class="text-text-primary hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
+    class="text-text-primary-on-bg hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
     onclick={onclose}
   >
     <span class="size-8 shrink-0">
@@ -35,7 +35,7 @@
 
   <a
     href="/checkin"
-    class="text-text-primary hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
+    class="text-text-primary-on-bg hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
     onclick={onclose}
   >
     <span class="relative flex size-8 shrink-0 items-center justify-center">
@@ -53,7 +53,7 @@
 
   <a
     href="/notice/interaction"
-    class="text-text-primary hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
+    class="text-text-primary-on-bg hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
     onclick={onclose}
   >
     <span class="relative flex size-8 shrink-0 items-center justify-center">
@@ -73,7 +73,7 @@
 
   <a
     href="/settings/auth"
-    class="text-text-primary hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
+    class="text-text-primary-on-bg hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
     onclick={onclose}
   >
     <span class="flex size-8 shrink-0 items-center justify-center">
@@ -112,7 +112,7 @@
 {#snippet search()}
   <a
     href="/search"
-    class="text-text-primary hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
+    class="text-text-primary-on-bg hover:bg-bg-secondary flex h-12 items-center gap-3 px-4"
     onclick={onclose}
   >
     <span class="flex size-8 shrink-0 items-center justify-center">

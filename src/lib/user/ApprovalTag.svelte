@@ -46,8 +46,8 @@
     </div>
     <!-- 雷霆介绍 -->
     <div class="flex w-48 flex-col gap-1">
-      <p class="text-text-primary text-xs font-bold">{tag.approvalTagName}</p>
-      <p class="text-text-primary text-xs">
+      <p class="text-text-primary-on-bg text-xs font-bold">{tag.approvalTagName}</p>
+      <p class="text-text-primary-on-bg text-xs">
         {@html DOMPurify.sanitize(tag.approvalTag.description, default_purify_config)}
       </p>
       <p class="text-text-secondary text-xs">{tag.approvalTag.prerequisite}</p>

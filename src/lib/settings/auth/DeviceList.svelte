@@ -195,7 +195,7 @@
   }
 </script>
 
-<h1 class="text-text-primary w-full text-center text-lg font-bold">登录设备管理</h1>
+<h1 class="text-text-primary-on-bg w-full text-center text-lg font-bold">登录设备管理</h1>
 
 {#if $authStatus === 'guest'}
   <Error error="请登录"></Error>

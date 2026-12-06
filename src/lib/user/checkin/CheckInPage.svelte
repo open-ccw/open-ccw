@@ -70,7 +70,7 @@
           <img src={coinSvg} alt="金币" class="size-full" />
         </div>
         <div class="flex flex-col gap-2">
-          <h1 class="text-text-primary text-2xl font-semibold">每日签到</h1>
+          <h1 class="text-text-primary-on-bg text-2xl font-semibold">每日签到</h1>
           <p class="text-text-secondary text-sm">登录后每日签到，领取金币奖励</p>
         </div>
 
@@ -90,7 +90,7 @@
           </Button>
         {:else}
           <div class="mx-auto h-16 w-16"><Coin {bucks} /></div>
-          <p class="text-text-primary text-lg font-semibold">
+          <p class="text-text-primary-on-bg text-lg font-semibold">
             {checkedIn ? '今日已签到' : '今日尚未签到'}
           </p>
           <p class="text-text-secondary text-sm">

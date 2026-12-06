@@ -16,7 +16,7 @@
       <img src={item.featureImage?.url} alt={item.featureImage?.alt} class="h-full rounded-lg" />
     {/if}
     <div class="flex min-w-0 flex-1 flex-col gap-2">
-      <div class="text-text-primary truncate font-medium">
+      <div class="text-text-primary-on-bg truncate font-medium">
         {item.title}
       </div>
       <div class="text-text-placeholder flex shrink-0 items-center gap-4 text-xs">

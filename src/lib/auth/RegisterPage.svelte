@@ -10,6 +10,7 @@
   } from '#lib/auth/tokenStore';
 
   import ccwLogo from '#lib/assets/ccw-logo.webp';
+  import bg from '#lib/assets/registerBG.webp';
   import { Icon } from '@smui/icon-button';
   import Button, { Label } from '@smui/button';
   import Card, { Content } from '@smui/card';
@@ -103,84 +104,85 @@
   }
 </script>
 
-<div class="bg-bg flex min-h-screen w-full items-center justify-center p-4">
-  <Card variant="raised" class="w-full max-w-lg">
-    <Content>
-      {#if success}
-        <div class="flex flex-col items-center gap-4 py-6 text-center">
-          <span class="text-success flex size-16 items-center justify-center">
-            <Icon class="material-icons text-5xl" aria-hidden="true">check_circle</Icon>
-          </span>
-          <h2 class="text-text-primary-on-bg text-2xl font-bold">注册成功</h2>
-          <p class="text-text-secondary-on-bg">
-            {#if registeredMode === 'cloud'}
-              账号 "{registeredName}" 注册成功
-            {:else}
-              账号 "{registeredName}" 已保存到当前设备
-            {/if}
-          </p>
-          <Button href="/" variant="raised">
-            <Label>返回首页登录</Label>
-          </Button>
-        </div>
-      {:else}
-        <h1 class="text-text-primary-on-bg mb-6 text-2xl font-bold">欢迎来到Open CCW</h1>
+<div
+  style:background-image="url({bg})"
+  class="absolute top-0 left-0 h-full min-h-screen w-full overflow-hidden bg-cover bg-center"
+></div>
 
-        <form onsubmit={handleSubmit} class="flex flex-col gap-4">
-          <div class="bg-bg-secondary border-border flex items-center gap-3 rounded-lg border p-4">
-            {#if hasToken()}
-              <span class="text-success flex size-12 shrink-0 items-center justify-center">
-                <Icon class="material-icons text-4xl" aria-hidden="true">task_alt</Icon>
-              </span>
-              <div class="min-w-0 flex-1">
-                <p class="text-text-primary-on-bg text-sm font-medium">已获取 CCW Token</p>
-                <p class="text-text-secondary-on-bg text-xs break-all">
-                  {token.trim()}
-                </p>
-              </div>
-              <a href="/oauth" class="text-info text-xs whitespace-nowrap underline">重新授权</a>
-            {:else}
-              <Button href="/oauth" variant="raised" class="w-full">
-                <img src={ccwLogo} alt="CCW" class="size-6 rounded-full object-contain" />
-                <Label>CCW 一键授权</Label>
-              </Button>
-            {/if}
-          </div>
-
-          {#if hasToken()}
-            <Textfield
-              variant="outlined"
-              label="密码（加密 Token）"
-              type="password"
-              input$autocomplete="new-password"
-              bind:value={password}
-            />
-            <Textfield
-              variant="outlined"
-              label="确认密码"
-              type="password"
-              input$autocomplete="new-password"
-              bind:value={confirmPassword}
-            />
-
-            <label class="flex cursor-pointer items-center gap-2 select-none">
-              <Checkbox bind:checked={cloudSave} touch />
-              <span class="text-text-secondary-on-bg text-sm leading-relaxed">
-                云端保存账号，新设备登录无需再注册
-              </span>
-            </label>
-
-            <Button type="submit" variant="raised" disabled={submitting}>
-              <Label>{submitting ? '注册中...' : '注册'}</Label>
-            </Button>
+<Card variant="raised" class="mt-24 mr-auto ml-auto w-fit max-w-lg">
+  <Content>
+    {#if success}
+      <div class="flex flex-col items-center gap-4 py-6 text-center">
+        <span class="text-success flex size-16 items-center justify-center">
+          <Icon class="material-icons text-5xl" aria-hidden="true">check_circle</Icon>
+        </span>
+        <h2 class="text-text-primary-on-bg text-2xl font-bold">注册成功</h2>
+        <p class="text-text-secondary-on-bg">
+          {#if registeredMode === 'cloud'}
+            账号 "{registeredName}" 注册成功
+          {:else}
+            账号 "{registeredName}" 已保存到当前设备
           {/if}
+        </p>
+        <Button href="/" variant="raised">
+          <Label>返回首页登录</Label>
+        </Button>
+      </div>
+    {:else}
+      <h1 class="text-text-primary-on-bg mx-16 mb-6 text-2xl font-bold">欢迎来到Open CCW</h1>
 
-          <p class="text-text-secondary-on-bg text-center text-sm">
-            已有账号？
-            <a href="/" class="text-info underline">返回登录</a>
-          </p>
-        </form>
-      {/if}
-    </Content>
-  </Card>
-</div>
+      <form onsubmit={handleSubmit} class="flex flex-col gap-4">
+        {#if hasToken()}
+          <span class="text-success flex size-12 shrink-0 items-center justify-center">
+            <Icon class="material-icons text-4xl" aria-hidden="true">task_alt</Icon>
+          </span>
+          <div class="min-w-0 flex-1">
+            <p class="text-text-primary-on-bg text-sm font-medium">已获取 CCW Token</p>
+            <Card class="text-text-secondary-on-bg text-xs break-all" variant="outlined">
+              <Content>{token.trim()}</Content>
+            </Card>
+          </div>
+          <a href="/oauth" class="text-info text-xs whitespace-nowrap underline">重新授权</a>
+        {:else}
+          <Button href="/oauth" variant="raised" class="w-full">
+            <img src={ccwLogo} alt="CCW" class="size-6 rounded-full object-contain" />
+            <Label>CCW 一键授权</Label>
+          </Button>
+        {/if}
+
+        {#if hasToken()}
+          <Textfield
+            variant="outlined"
+            label="密码（加密 Token）"
+            type="password"
+            input$autocomplete="new-password"
+            bind:value={password}
+          />
+          <Textfield
+            variant="outlined"
+            label="确认密码"
+            type="password"
+            input$autocomplete="new-password"
+            bind:value={confirmPassword}
+          />
+
+          <label class="flex cursor-pointer items-center gap-2 select-none">
+            <Checkbox bind:checked={cloudSave} touch />
+            <span class="text-text-secondary-on-bg text-sm leading-relaxed">
+              云端保存账号，新设备登录无需再注册
+            </span>
+          </label>
+
+          <Button type="submit" variant="raised" disabled={submitting}>
+            <Label>{submitting ? '注册中...' : '注册'}</Label>
+          </Button>
+        {/if}
+
+        <p class="text-text-secondary-on-bg text-center text-sm">
+          已有账号？
+          <a href="/" class="text-info underline">返回登录</a>
+        </p>
+      </form>
+    {/if}
+  </Content>
+</Card>

@@ -19,7 +19,7 @@
 </script>
 
 <div class="mt-4">
-  <h2 class="text-text-primary mb-2 text-xl">
+  <h2 class="text-text-primary-on-bg mb-2 text-xl">
     创作者 ({student.pageResult.totalNum})
   </h2>
   {#each student.pageResult.data as item}
@@ -27,13 +27,13 @@
   {/each}
 </div>
 <div class="mt-4">
-  <h2 class="text-text-primary mb-2 text-xl">文章 ({post.pageResult.totalNum})</h2>
+  <h2 class="text-text-primary-on-bg mb-2 text-xl">文章 ({post.pageResult.totalNum})</h2>
   {#each post.pageResult.data as item}
     <PostResult {item}></PostResult>
   {/each}
 </div>
 <div class="mt-4">
-  <h2 class="text-text-primary text-xl">作品 ({creation.pageResult.totalNum})</h2>
+  <h2 class="text-text-primary-on-bg text-xl">作品 ({creation.pageResult.totalNum})</h2>
   <div class="flex flex-row flex-wrap gap-2">
     {#each creation.pageResult.data as item}
       <CreationResult {item}></CreationResult>
@@ -41,7 +41,7 @@
   </div>
 </div>
 <div class="mt-4">
-  <h2 class="text-text-primary text-xl">星球 ({hashtag.pageResult.totalNum})</h2>
+  <h2 class="text-text-primary-on-bg text-xl">星球 ({hashtag.pageResult.totalNum})</h2>
   {#each hashtag.pageResult.data as item}
     <HashTagResult {item}></HashTagResult>
   {/each}

@@ -79,11 +79,11 @@
       <div class="bg-error/10 mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full">
         <span class="text-error text-2xl font-bold">!</span>
       </div>
-      <h2 class="text-text-primary mb-3 text-2xl font-bold">跳转被拒绝</h2>
+      <h2 class="text-text-primary-on-bg mb-3 text-2xl font-bold">跳转被拒绝</h2>
       <p class="text-text-secondary mb-6 text-sm break-all">{message}</p>
       <a
         href="/"
-        class="bg-bg-tertiary text-text-primary hover:bg-border inline-block rounded-lg px-6 py-3 font-medium transition-colors"
+        class="bg-bg-tertiary text-text-primary-on-bg hover:bg-border inline-block rounded-lg px-6 py-3 font-medium transition-colors"
       >
         返回首页
       </a>
@@ -91,10 +91,10 @@
       <div
         class="border-border border-t-primary mx-auto mb-6 h-12 w-12 animate-spin rounded-full border-4"
       ></div>
-      <h2 class="text-text-primary mb-3 text-2xl font-bold">正在读取开发环境 Token</h2>
+      <h2 class="text-text-primary-on-bg mb-3 text-2xl font-bold">正在读取开发环境 Token</h2>
       <p class="text-text-secondary text-sm">即将返回开发环境...</p>
     {:else}
-      <h2 class="text-text-primary mb-3 text-2xl font-bold">尚未登录主站</h2>
+      <h2 class="text-text-primary-on-bg mb-3 text-2xl font-bold">尚未登录主站</h2>
       <p class="text-text-secondary mb-6 text-sm leading-relaxed">
         本页需要当前浏览器已登录主站，才能把 access token 交给开发环境。<br />
         登录完成后回到本页即可自动跳转。

@@ -24,7 +24,7 @@
   {/if}
   <button
     title="comment"
-    class="border-border bg-bg-secondary text-text-primary pointer-events-auto flex h-10 w-16 shrink-0 cursor-pointer items-center justify-center border transition-all duration-100 {openComment
+    class="border-border bg-bg-secondary text-text-primary-on-bg pointer-events-auto flex h-10 w-16 shrink-0 cursor-pointer items-center justify-center border transition-all duration-100 {openComment
       ? 'rounded-none border-t-0'
       : 'rounded-t-lg'}"
     onclick={() => {

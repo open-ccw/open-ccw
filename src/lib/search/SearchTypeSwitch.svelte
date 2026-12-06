@@ -11,7 +11,7 @@
 
 {#snippet but(t: SearchTypes, n: string)}
   <button
-    class="text-text-primary cursor-pointer {type == t
+    class="text-text-primary-on-bg cursor-pointer {type == t
       ? 'border-primary border-b'
       : 'border-none'} text-lg transition-all"
     onclick={() => {
