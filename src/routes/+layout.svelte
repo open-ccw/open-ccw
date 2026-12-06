@@ -1,5 +1,6 @@
 <script lang="ts">
-  import './layout.css';
+  import './tailwind.css';
+  import './layout.scss';
   import favicon from '#lib/assets/favicon.svg';
   import '#lib/api.ts';
   import { onMount } from 'svelte';
@@ -15,8 +16,7 @@
   import HeaderMenu from '#lib/header/HeaderMenu.svelte';
   import { logout } from '#lib/auth/tokenStore';
   import { goto } from '$app/navigation';
-  import { AutoAdjust } from '@smui/top-app-bar';
-  import type TopAppBar from '@smui/top-app-bar';
+  import TopAppBar, { AutoAdjust } from '@smui/top-app-bar';
 
   let { children } = $props();
   let openDrawer = $state(false);
@@ -110,7 +110,9 @@
 <PageHeader bind:menuOpen={openDrawer} bind:topAppBar={topBar}></PageHeader>
 <AppContent class="z-0">
   <AutoAdjust topAppBar={topBar}>
-    {@render children()}
+    <main>
+      {@render children()}
+    </main>
   </AutoAdjust>
 </AppContent>
 <SiteFooter />

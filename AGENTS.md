@@ -6,7 +6,8 @@
 
 - SvelteKit + Svelte 5（runes：`$state` / `$derived` / `$props` / `$effect`）。`vite.config.ts` 中已**强制全项目 runes 模式**（仅 node_modules 豁免），新组件禁止使用 legacy 语法（`export let`、`$:`）。
 - TypeScript `strict`，`moduleResolution: "bundler"`
-- Tailwind CSS v4（主题 token 在 `src/routes/layout.css` 的 `@theme` 中定义）
+- Tailwind CSS v4（主题 token 在 `src/routes/tailwind.css` 的 `@theme` 中定义）
+- UI 组件库：**Svelte Material UI**（`@smui/*` 与 `@smui-extra/*`），Material 3 主题由 `src/theme/` 编译产出
 - API 层：`@ccw-api/api` + `@ccw-api/request`（业务请求统一走 `communityWeb` 等封装，禁止裸 `fetch` 打业务 API；SSO/OAuth 等特殊端点除外）
 - 部署目标：Cloudflare（`@sveltejs/adapter-cloudflare` + `functions/`），注意 SSR 安全
 
@@ -56,6 +57,7 @@
 - Svelte 5 组件约定：props 用 `let { ... }: { ... } = $props()` 解构并内联类型；回调 props 用 `onxxx` 命名；双向绑定用 `$bindable`。
 - 大数组状态用 `$state.raw`（参照 `CommentView.svelte`），整块替换而非逐项 push。
 - 本地静态资源从 `#lib/assets` 导入；需要拿到 SVG 原文时用 `?raw` 后缀（`import up from "#lib/assets/xxx.svg?raw"`）。
+- 使用 SMUI 组件时先读该组件的 `dist` 类型定义确认 props 与插槽 API（SMUI v9 多数组件用 `slot` 而非 children），不确定时查 `node_modules/@smui/<name>/src/` 而非凭印象猜 props。
 
 ## 异步与错误处理
 
@@ -66,16 +68,29 @@
 
 ## UI / 样式（little-style）
 
-- 简约风格，浅色主题为基准；深色模式通过 `@custom-variant dark` + `.dark` 类实现，颜色一律走 `layout.css` 里的语义 token（`bg-bg`、`text-text-primary`、`border-border` 等），禁止硬编码色值，白名单场景（第三方组件配色）除外。
+- **优先使用 Svelte Material UI（SMUI）**。新增界面元素前先查 `@smui/*` 与 `@smui-extra/*` 是否已有现成组件（有 `button`、`card`、`list`、`dialog`、`drawer`、`menu`、`select`、`textfield`、`checkbox`、`switch`、`tab`、`tooltip`、`data-table`、`icon-button` 等 40+ 个包），能用现成组件就不要手写裸 HTML 标签。
+  - 按钮、图标按钮用 `@smui/button` / `@smui/icon-button`；卡片用 `@smui/card`；列表项用 `@smui/list`；弹层用 `@smui/dialog` / `@smui/drawer` / `@smui/menu`；表单控件用 `@smui/select` / `@smui/textfield` / `@smui/checkbox` / `@smui/switch`；数据表格用 `@smui/data-table`。
+  - 图标统一走 SMUI 的 `Icon` 组件 + Material Icons 字形（`<Icon class="material-icons">redeem</Icon>`），不要手写内联 SVG 替代字形图标；确需图形化插画（如品牌 Logo）时才用 SVG。
+  - SMUI 组件自带 Material 3 的 padding、圆角、ripple 与无障碍语义，**不要用 Tailwind 的 `p-*` / `rounded-*` 覆盖其结构样式**，仅允许覆盖颜色与排版（`text-*`、`bg-*`、语义 token）。
+  - 确需自研组件时（如落地页的信息卡片），从 SMUI 的 `Card` / `Paper` 派生或在其基础上叠加 Tailwind 排版类，不要从零手搓 Material 视觉。
+  - SMUI 的样式由 `npm run theme` 编译进 `static/smui.css` / `static/smui-dark.css`，`smui-theme` 会自动收集所有已安装 `@smui/*` 与 `@smui-extra/*` 包的样式；新增依赖后需重跑 `npm run theme`，不要手工往 `src/theme/*.scss` 里追加组件样式。
+- 简约风格，浅色主题为基准；深色模式通过 `@custom-variant dark` + `.dark` 类实现，颜色一律走 `tailwind.css` 里的语义 token（`bg-bg`、`text-text-primary`、`border-border` 等），禁止硬编码色值，白名单场景（第三方组件配色）除外。
 - 统一小圆角：`rounded` / `rounded-lg`，禁止混用大圆角与异形圆角。
 - !!除特别小的以外按钮使用 rounded-lg!!
 - 禁止使用渐变色（`bg-gradient-*` 禁用）。
 - 交互样式过渡统一 100ms（`duration-100`），超过 300ms 仅限入场/退场动画。
 - 布局优先 flex（`flex` + `gap-*`），尽量少用绝对定位；绝对定位仅限浮层、角标、装饰元素。
 - 禁止明显的亮色单边框；描边用 `border-border` 这类低对比 token，强调用背景色或阴影表达。
-- 图标优先内联 SVG（`size-full` 填充容器），属性动画（keyframes）注册到 `@theme` 的 `--animate-*` token，组件内禁止定义 keyframes。
+- 图标优先用 SMUI `Icon` + Material Icons 字形；需要纯图形化插画时才内联 SVG（`size-full` 填充容器），属性动画（keyframes）注册到 `@theme` 的 `--animate-*` token，组件内禁止定义 keyframes。
 - 如能通过svelte实现动画, 禁止在`@theme`中修改!保证theme纯粹
 - 组件的可变外观通过 props/class 传入，不在组件内部硬编码业务色值。
+
+## Sass 编译
+
+- Sass 由 Vite 内置预处理器编译，开发时保存即热更新，无需额外 watch 脚本。
+- `@tailwindcss/vite` 插件只处理 `.css` 文件，`@import 'tailwindcss'` 与 `@theme` 必须留在 `src/routes/tailwind.css`，禁止写进 `.scss`。
+- 其余全局样式写在 `src/routes/layout.scss`；组件内可用 `<style lang="scss">`，变量与嵌套由 Sass 编译。
+- 语义 token 仍以 CSS 变量形式消费（如 `var(--color-bg)`），不要在 Sass 里重复定义颜色常量。
 
 ## 状态管理
 

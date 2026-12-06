@@ -53,9 +53,7 @@
       </IconButton>
       <a href="/" class="flex h-12 shrink-0 items-center gap-2" title="homepage">
         <div class="size-8 shrink-0"><Logo /></div>
-        <span
-          class="text-logo font-inter text-lg leading-none font-semibold whitespace-nowrap sm:text-xl"
-        >
+        <span class="font-inter text-lg leading-none font-bold whitespace-nowrap sm:text-xl">
           Open CCW
         </span>
       </a>

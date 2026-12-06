@@ -21,7 +21,6 @@ export const GET: RequestHandler = async (ctx) => {
 };
 
 const respond: RequestHandler = async ({ params, request, platform }) => {
-  const cache = await caches.open('Internal:Article');
   let updatedAt = 0;
 
   const ST_ts_start = Date.now();
@@ -35,8 +34,27 @@ const respond: RequestHandler = async ({ params, request, platform }) => {
   }
 
   const ST_ts_meta_api = Date.now();
-
   const latestEtag = `W/"${md5(`ts-${updatedAt}`)}"`;
+  if (!globalThis.caches) {
+    const article = await resolveArticleAndRefreshCache(
+      null,
+      params.slug,
+      latestEtag,
+      platform?.ctx,
+    );
+    const ST_ts_resolve_article = Date.now();
+    return Response.json(article, {
+      headers: {
+        'Content-Type': 'application/json; charset=utf-8',
+        'X-Article-Cache': 'MISSED',
+        'Cache-Control': 'no-cache, max-age=0', // 强制edge缓存重新获取最新的x-article-cache状态
+        Etag: latestEtag,
+        'Server-Timing': `metaAPI;dur=${ST_ts_meta_api - ST_ts_start}`,
+      },
+    });
+  }
+  const cache = await caches.open('Internal:Article');
+
   if (request.headers.get('If-None-Match') == latestEtag) {
     return new Response(null, {
       status: 304,
@@ -90,7 +108,7 @@ const respond: RequestHandler = async ({ params, request, platform }) => {
 };
 
 async function resolveArticleAndRefreshCache(
-  cache: Cache,
+  cache: Cache | null,
   slug: string,
   latestEtag: string,
   ctx?: ExecutionContext,
@@ -104,6 +122,9 @@ async function resolveArticleAndRefreshCache(
       'X-Article-Cache': 'HIT',
     },
   });
-  await cache.put(articleCacheKey(slug), response);
+  if (cache) {
+    await cache.put(articleCacheKey(slug), response);
+  }
+
   return article;
 }

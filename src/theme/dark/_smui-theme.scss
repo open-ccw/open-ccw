@@ -1,14 +1,16 @@
 @use '@smui/common/theme/color-palette';
 
 @use '@smui/common/theme/index' as theme with (
-  $primary: #07a671,
-  $secondary: #a6adc8,
-  $surface: #1e1e2e,
-  $background: #1e1e2e,
+  $primary: #029486,
+  $secondary: #234f85,
+  $surface: #282833,
+  $background: #212228,
   $error: color-palette.$red-700
 );
 
+@use '@smui/common/typography/mdc-typography';
 @use '@smui-extra/badge/style';
+@use '@smui/common/theme/styles';
 
 @use '@smui/data-table/styles/data-table-theme' as data-table-theme with (
   $header-row-text-color: #cdd6f4,

@@ -1,0 +1,85 @@
+// 全局基础样式（Sass）。
+// Tailwind 入口与主题 token 位于 ./tailwind.css，本文件仅承载非 Tailwind 的全局规则。
+
+// 滚动条尺寸与配色
+$scrollbar-size: 8px;
+$scrollbar-thumb: var(--color-border);
+
+@font-face {
+  font-family: 'Inter';
+  src: url('https://img.js.design/assets/font/Inter-Bold.ttf.br') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  transition-property: background-color;
+  transition-duration: var(--default-transition-duration);
+}
+
+/* 避免外层容器限制 SMUI 粘滞表头的滚动上下文 */
+html,
+body {
+  height: auto;
+  width: auto;
+  position: static;
+}
+
+#smui-app {
+  display: block;
+  height: auto;
+  overflow: initial;
+}
+
+.mdc-data-table--sticky-header > .mdc-data-table__table-container {
+  overflow-x: auto;
+  overflow-y: auto;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  gap: 16px;
+}
+
+// Chrome 自动填充会覆盖背景色，需用 inset 阴影还原
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--color-bg) inset;
+  -webkit-text-fill-color: var(--color-text-primary);
+  caret-color: var(--color-text-primary);
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: $scrollbar-thumb transparent;
+
+  &::-webkit-scrollbar {
+    width: $scrollbar-size;
+    height: $scrollbar-size;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background-color: $scrollbar-thumb;
+    border-radius: 9999px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
