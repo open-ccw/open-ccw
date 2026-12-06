@@ -7,7 +7,7 @@
 </script>
 
 <section class="w-full">
-  <h2 class="text-text-primary mb-2 text-xl font-bold">三步开始使用</h2>
+  <h2 class="text-text-primary-on-bg mb-2 text-xl font-bold">三步开始使用</h2>
   <LayoutGrid class="p-0!">
     {#each STEPS as step (step.order)}
       <Cell>
@@ -15,21 +15,21 @@
           <Content>
             <div class="flex items-center gap-3">
               <span
-                class="bg-bg-tertiary text-text-primary flex size-9 shrink-0 items-center justify-center rounded-lg"
+                class="bg-bg-tertiary text-text-primary-on-bg flex size-9 shrink-0 items-center justify-center rounded-lg"
               >
                 <Icon class="material-icons" aria-hidden="true">{step.icon}</Icon>
               </span>
               <div class="flex flex-col">
-                <span class="text-text-secondary text-xs">第 {step.order} 步</span>
-                <h3 class="text-text-primary font-semibold">{step.title}</h3>
+                <span class="text-text-secondary-on-bg text-xs">第 {step.order} 步</span>
+                <h3 class="text-text-primary-on-bg font-semibold">{step.title}</h3>
               </div>
             </div>
-            <p class="text-text-secondary text-sm leading-relaxed">{step.description}</p>
+            <p class="text-text-secondary-on-bg text-sm leading-relaxed">{step.description}</p>
           </Content>
-          <Actions>
+          <Actions class="mt-auto" fullBleed>
             <Button href={step.href} variant="text">
-              <Icon class="material-icons" aria-hidden="true">arrow_forward</Icon>
               <Label>{step.action}</Label>
+              <Icon class="material-icons" aria-hidden="true">arrow_forward</Icon>
             </Button>
           </Actions>
         </Card>

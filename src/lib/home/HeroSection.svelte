@@ -11,8 +11,10 @@
     <div class="flex flex-col items-center gap-6 text-center">
       <div class="flex flex-col gap-3">
         <h1 class="mdc-typography--headline3 font-bold!">Open CCW</h1>
-        <p class="mdc-typography--subtitle1">一款开源的第三方 CCW 启动器</p>
-        <p class="mdc-typography--subtitle2 text-text-placeholder">
+        <p class="mdc-typography--subtitle1 text-text-secondary-on-bg">
+          一款开源的第三方 CCW 启动器
+        </p>
+        <p class="mdc-typography--subtitle2 text-text-hint-on-bg">
           基于 SvelteKit 构建，部署在 Cloudflare Workers，Token 仅保存在你的浏览器本地并加密存储。
         </p>
       </div>
@@ -39,7 +41,7 @@
         </Button>
       </Actions>
 
-      <p class="text-text-placeholder text-xs">本项目为第三方工具，与 CCW 官方无任何关联。</p>
+      <p class="text-text-hint-on-bg text-xs">本项目为第三方工具，与 CCW 官方无任何关联。</p>
     </div>
   </Content>
 </Card>
