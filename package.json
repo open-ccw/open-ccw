@@ -37,7 +37,7 @@
     "tailwindcss": "^4.3.0",
     "typescript": "^6.0.3",
     "vite": "^8.4.1",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.171.1"
   },
   "dependencies": {
     "@ccw-api/api": "^2.1.18",
