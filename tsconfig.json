@@ -12,7 +12,7 @@
     "sourceMap": true,
     "strict": true,
     "moduleResolution": "bundler",
-    "types": ["node", "$app/types", "./worker-configuration.d.ts"],
+    "types": ["node", "$app/types", "./.cloudflare/types/index.d.ts"],
     "paths": {
       "#lib": ["./src/lib/index.ts"],
       "#lib/*": ["./src/lib/*"]

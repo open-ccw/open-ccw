@@ -15,16 +15,15 @@ export default defineConfig(({ mode }) => {
             filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
         },
         adapter:
-          mode == 'cf'
-            ? adapterCF({
-                config: './wrangler.jsonc',
-                platformProxy: {},
-              })
-            : adapterBin({
+          mode == 'desktop'
+            ? adapterBin({
                 out: '.output',
                 serverOptions: {
                   port: 3000,
                 },
+              })
+            : adapterCF({
+                worker: true,
               }),
         serviceWorker: {
           register: false,
