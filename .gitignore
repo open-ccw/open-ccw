@@ -6,6 +6,8 @@ node_modules
 .vercel
 .netlify
 .wrangler
+# cf / Cloudflare Vite 插件的构建产物与本地绑定状态
+.cloudflare
 /.svelte-kit
 /build
 /dist
