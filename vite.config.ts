@@ -16,10 +16,7 @@ export default defineConfig(({ mode }) => {
         },
         adapter:
           mode == 'cf'
-            ? adapterCF({
-                config: './wrangler.jsonc',
-                platformProxy: {},
-              })
+            ? adapterCF()
             : adapterBin({
                 out: '.output',
                 serverOptions: {
