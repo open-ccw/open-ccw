@@ -11,6 +11,7 @@
   import Button, { Label } from '@smui/button';
   import Textfield from '@smui/textfield';
   import IconButton, { Icon } from '@smui/icon-button';
+  import Select, { Option } from '@smui/select';
   import {
     displayAccountName,
     listAccounts,
@@ -23,6 +24,7 @@
     updateAccountToken,
     type Account,
   } from './tokenStore';
+  import { Separator } from '@smui/list';
 
   let open = $state(true);
   let passkey = $state('');
@@ -131,22 +133,21 @@
 
 <Portal target="body">
   <Dialog bind:open onSMUIDialogClosed={close} aria-labelledby="login-dialog-title">
-    <!-- SMUI 非全屏对话框的 header 默认不是 flex 容器，需要自行排布标题与关闭按钮 -->
     <Header class="flex items-center justify-between">
       <Title id="login-dialog-title" class="flex-1 truncate">登录</Title>
-      <IconButton
-        type="button"
-        action="close"
-        aria-label="关闭登录弹窗"
-        class="text-text-secondary-on-bg"
-      >
-        <Icon class="material-icons">close</Icon>
-      </IconButton>
     </Header>
+    <Separator></Separator>
     <Content>
       {#if accounts.length === 0}
         <p class="text-text-secondary-on-bg py-6 text-center text-sm">本地暂无账号，请先注册</p>
       {:else}
+        <Select label="选择账号" class="w-full" bind:value={selectedAccount}>
+          {#each accounts as account (account.name)}
+            <Option value={account}>
+              {account.displayName}({displayAccountName(account.name)})
+            </Option>
+          {/each}
+        </Select>
         <ul class="grid max-h-64 grid-cols-3 gap-2 overflow-y-auto py-1">
           {#each accounts as account (account.name)}
             <li>
@@ -192,7 +193,7 @@
                     aria-label={`删除账号 ${displayAccountName(account.name)}`}
                     title="删除账号"
                     class="text-text-secondary-on-bg hover:text-error"
-                    onclick={(e) => {
+                    onSMUIAction={(e) => {
                       e.stopPropagation();
                       handleRemoveAccount(account);
                     }}

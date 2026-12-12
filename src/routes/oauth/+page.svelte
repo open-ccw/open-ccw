@@ -113,6 +113,11 @@
 </svelte:head>
 
 <div
+  class="absolute top-0 left-0 h-full min-h-screen w-full overflow-hidden"
+  style:background="url({bg}) repeat center/cover"
+></div>
+
+<div
   class="flex h-screen min-h-fit w-screen items-center justify-center"
   style:background="url({bg}) repeat center/cover"
 >
