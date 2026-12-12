@@ -53,7 +53,7 @@ export const FEATURES: Feature[] = [
     icon: 'switch_account',
     title: '多账号管理',
     description:
-      '支持同时保存多个 CCW 账号，一键切换身份；可信任设备启用快捷登录，下次访问无需重复输入密钥。',
+      '支持同时保存多个 CCW 账号，一键切换身份；本地加密保存密钥，登录只需输入一次。',
   },
   {
     icon: 'vpn_key',

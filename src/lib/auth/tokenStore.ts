@@ -5,9 +5,9 @@ import { clearTokenAndUser, updateToken } from '#lib/user/userStore.ts';
 
 const ACCOUNTS_KEY = 'oc_accounts';
 const TOKEN_PREFIX = 'oc_token_';
-const QUICK_TOKEN_PREFIX = 'oc_quick_token_'; // 快捷登录 token密文
 const ACTIVE_KEY = 'oc_active_account';
-const QUICK_KEY_DB = 'oc_quick_key_db'; // 快捷登录加密密钥存储IndexedDB
+const LEGACY_QUICK_TOKEN_PREFIX = 'oc_quick_token_'; // 旧快捷登录 token密文，仅用于清理残留
+const QUICK_KEY_DB = 'oc_quick_key_db'; // 本地密文加密密钥存储IndexedDB
 const QUICK_KEY_STORE = 'keys';
 const QUICK_KEY_RECORD = 'device_key';
 
@@ -146,6 +146,13 @@ if (browser) {
     indexedDB.deleteDatabase('oc_token_db');
   } catch {}
 
+  // 快捷登录功能已移除，清理旧版本残留的密文
+  for (const key of Object.keys(localStorage)) {
+    if (key.startsWith(LEGACY_QUICK_TOKEN_PREFIX)) {
+      localStorage.removeItem(key);
+    }
+  }
+
   const storedToken = sessionStorage.getItem(TOKEN_PREFIX);
   if (storedToken) {
     updateToken(storedToken).catch(() => {});
@@ -251,30 +258,6 @@ export function updateAccountInfo(
   saveAccounts(accounts);
 }
 
-export async function enableQuickLogin(name: string, tokenValue: string): Promise<void> {
-  localStorage.setItem(QUICK_TOKEN_PREFIX + name, await quickEncrypt(tokenValue));
-}
-
-export function disableQuickLogin(name: string): void {
-  localStorage.removeItem(QUICK_TOKEN_PREFIX + name);
-}
-
-function isQuickLoginEnabled(name: string): boolean {
-  return localStorage.getItem(QUICK_TOKEN_PREFIX + name) !== null;
-}
-
-export function listQuickAccounts(): Account[] {
-  return listAccounts().filter((a) => isQuickLoginEnabled(a.name));
-}
-
-export async function loadQuickToken(name: string): Promise<string | null> {
-  const payload = localStorage.getItem(QUICK_TOKEN_PREFIX + name);
-  if (!payload) {
-    return null;
-  }
-  return quickDecrypt(payload);
-}
-
 export function setActiveAccount(name: string): void {
   localStorage.setItem(ACTIVE_KEY, name);
 }
@@ -367,7 +350,7 @@ export function removeAccount(name: string): void {
   const accounts = listAccounts().filter((a) => a.name !== name);
   saveAccounts(accounts);
   localStorage.removeItem(TOKEN_PREFIX + name);
-  localStorage.removeItem(QUICK_TOKEN_PREFIX + name);
+  localStorage.removeItem(LEGACY_QUICK_TOKEN_PREFIX + name);
   clearAccountRefresh(name);
 
   if (getActiveAccount() === name) {

@@ -3,7 +3,7 @@
   import './layout.scss';
   import favicon from '#lib/assets/favicon.svg';
   import '#lib/api.ts';
-  import { onMount } from 'svelte';
+  import { onMount, setContext } from 'svelte';
   import { browser, dev } from '$app/env';
   import { refreshTokenIfExpired, startTokenRefreshTimer } from '#lib/oauth/refresh.ts';
   import { applyDevTokenFromUrl } from '#lib/oauth/devToken.ts';
@@ -89,6 +89,10 @@
       .catch(() => {})
       .finally(resolveAuthStatus);
     startTokenRefreshTimer();
+  });
+
+  $effect(() => {
+    setContext('topBarHeight', topBar?.getElement()?.clientHeight);
   });
 </script>
 

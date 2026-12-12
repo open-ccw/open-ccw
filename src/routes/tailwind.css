@@ -17,4 +17,9 @@
   --color-text-hint-on-bg: var(--mdc-theme-text-hint-on-background);
 
   --color-bg: var(--mdc-theme-background);
+  --color-surface: var(--mdc-theme-surface);
+}
+
+* {
+  border: 0px none;
 }
